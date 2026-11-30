@@ -427,3 +427,75 @@ CommandLineRunner receives arguments as a String array, whereas ApplicationRunne
 #### 52. What is a Servlet?
 
 A Servlet is a Java server-side component used to handle client requests and generate responses
+
+---
+
+#### 53. What is a Servlet Container?
+
+A Servlet Container is a runtime environment that manages and executes Java Servlets. For example, Apache Tomcat is a popular Servlet Container.
+<br>
+It receives HTTP requests, identifies the appropriate servlet, provides request and response objects, and manages the servlet lifecycle.
+
+---
+
+#### 54. External Tomcat vs embedded Tomcat: what is the difference, and why does Spring Boot use embedded Tomcat?
+
+The main difference between external Tomcat and embedded Tomcat is how the server is managed and deployed.
+<br>
+With external Tomcat, we install and configure Tomcat separately and deploy our application as a WAR file.
+<br>
+With embedded Tomcat, the server is included inside the Spring Boot application. We can package the application as an executable JAR and run it directly using the java -jar command.
+<br>
+Spring Boot uses embedded Tomcat by default because it simplifies deployment,
+
+---
+
+#### 55. What is Spring MVC?
+
+Spring MVC is a web framework provided by the Spring Framework. It is used to develop web applications and REST APIs.
+<br>
+It follows the Model-View-Controller design pattern, where the Model represents data, the View displays data, and the Controller handles incoming requests.
+
+---
+
+#### 56. What is DispatcherServlet? and how does it get registered in Spring Boot?
+
+DispatcherServlet is the Front Controller of Spring MVC.
+<br>
+It receives all incoming HTTP requests and forwards them to the appropriate controllers.
+<br>
+It uses HandlerMapping to identify the appropriate handler and HandlerAdapter to execute it. After processing the request, it sends the response back to the client.
+<br>
+In Spring Boot, DispatcherServlet is registered automatically through auto-configuration.
+
+---
+
+#### 57. Explain the request flow in Spring MVC.
+
+The Spring MVC request flow starts when a client sends an HTTP request.
+<br>
+First, the embedded Servlet Container receives the request and forwards it to DispatcherServlet.
+<br>
+DispatcherServlet acts as the Front Controller. It uses HandlerMapping to identify the appropriate controller.
+<br>
+Then, HandlerAdapter invokes that controller.
+<br>
+The controller processes the request and may call the Service and Repository layers to perform business logic and database operations.
+<br>
+DispatcherServlet sends the final HTTP response back to the client.
+
+---
+
+#### 58. What is the role of HandlerMapping, HandlerAdapter and ViewResolver?
+
+HandlerMapping, HandlerAdapter, and ViewResolver are important components of Spring MVC.
+<br>
+HandlerMapping identifies the appropriate controller or handler method based on the incoming HTTP request.
+<br>
+HandlerAdapter is responsible for invoking the identified handler and providing the required arguments.
+<br>
+ViewResolver resolves the logical view name returned by a controller into an actual view, such as a JSP or HTML template.
+
+---
+
+#### 59. @Controller vs @RestController?
