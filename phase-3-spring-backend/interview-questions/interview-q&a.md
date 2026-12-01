@@ -20,7 +20,7 @@ HTTP is a stateless protocol, which means the server does not automatically reme
 
 #### 4. What are the main parts of an HTTP request and an HTTP response?
 
-An HTTP request mainly consists of three parts: Request Line, Headers, and Body. The Request Line contains the HTTP method, request URL or path, and HTTP version. Headers provide additional information, such as content type, authorization, and accepted response formats. The Body contains the actual data sent by the client,
+An HTTP request mainly consists of three parts: Request Line, Headers, and Body. The Request Line contains the HTTP method, request URL or path, and HTTP version. Headers provide additional information, such as content type, authorization, and accepted response formats. The Body contains the actual data sent by the client.
 
 ---
 
@@ -499,3 +499,115 @@ ViewResolver resolves the logical view name returned by a controller into an act
 ---
 
 #### 59. @Controller vs @RestController?
+
+Both @Controller and @RestController are used to define controllers in Spring MVC.
+<br>
+The main difference is how they handle the return value.
+<br>
+@Controller is mainly used in traditional MVC applications where a controller returns a view name, which is resolved by a ViewResolver.
+<br>
+@RestController is mainly used to develop REST APIs. It is a combination of @Controller and @ResponseBody, so the returned data is directly written to the HTTP response body, usually as JSON.
+
+---
+
+#### 60. @Component vs @Service vs @Repository: what is the difference?
+
+@Component is a generic stereotype annotation used for any Spring-managed component.
+<br>
+@Service is used in the service layer to represent business logic.
+<br>
+@Repository is used in the persistence layer to represent database operations.
+
+---
+
+#### 61. @PathVariable vs @RequestParam vs @RequestBody?
+
+All three annotations are used to extract data from an HTTP request, but they work with different parts of the request.
+
+<br>
+
+1. @PathVariable is used to extract values from the URL path.
+2. @RequestParam is used to extract query parameters from the URL.
+3. @RequestBody is used to read data from the HTTP request body, usually in JSON format.
+
+---
+
+#### 62. What is the role of Jackson in a Spring Boot REST API?
+
+Jackson is a Java library used to convert Java objects into JSON and JSON into Java objects.
+<br>
+When a controller returns a Java object, Jackson serializes it into JSON. Similarly, when a client sends JSON in a request body, Jackson deserializes it into a Java object.
+
+---
+
+#### 63. What is an Entity? What does @Entity do?
+
+An Entity is a Java class that represents a table in a relational database. The @Entity annotation marks a class as a JPA entity.
+
+---
+
+#### 64. What is a DTO? Why do we use it?
+
+A DTO stands for Data Transfer Object.
+<br>
+It is a simple Java object used to transfer data between different layers of an application or between the client and server.
+<br>
+We use DTOs to expose only the required data, hide sensitive information.
+<br>
+For example, instead of returning a User entity containing a password, we can return a UserResponseDTO containing only the user's ID, name, and email.
+
+---
+
+#### 65. What is ResponseEntity? Why use it instead of returning the object directly?
+
+ResponseEntity is a Spring class used to represent and control the complete HTTP response.
+<br>
+It allows us to set the response body, HTTP status code, and headers.
+<br>
+We use ResponseEntity instead of returning an object directly when we need more control over the HTTP response.
+
+---
+
+#### 66. What is global exception handling? How do
+
+Global exception handling is a mechanism used to handle exceptions from different parts of applications.
+<br>
+we use @RestControllerAdvice along with @ExceptionHandler to implement it.
+<br>
+@RestControllerAdvice handles exceptions globally, and @ExceptionHandler defines how a specific exception should be handled.
+
+---
+
+#### 67. @ControllerAdvice vs @RestControllerAdvice?
+
+Both @ControllerAdvice and @RestControllerAdvice are used for global exception handling.
+<br>
+@ControllerAdvice is used with Spring MVC controllers. Its handler methods can return view names or response bodies using @ResponseBody.
+<br>
+@RestControllerAdvice is a combination of @ControllerAdvice and @ResponseBody. It writes the return value directly to the HTTP response body, usually as JSON.
+
+---
+
+#### 68. What is a custom exception? Why do we extend RuntimeException and not Exception?
+
+A custom exception is a user-defined exception created to handle application-specific errors, such as UserNotFoundException or ProductNotFoundException.
+<br>
+We commonly extend RuntimeException because it is an unchecked exception. The compiler does not force us to handle or declare it in every method.
+
+---
+
+#### 69. What is a Filter? Why do we use Filters, and what are cross-cutting concerns?
+
+A Filter is a component of the Java Servlet API that intercepts HTTP requests and responses.
+<br>
+It executes before the request reaches the DispatcherServlet and can also process the response before it goes back to the client.
+<br>
+We use filters for common tasks such as authentication, logging, CORS handling, and security checks.
+<br>
+cross-cutting concerns are functionalities that are common for different parts of an application.
+
+---
+
+#### 70. Where does a Filter sit in the request flow?
+
+A Filter sits between the Servlet Container and the DispatcherServlet.
