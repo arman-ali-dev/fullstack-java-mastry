@@ -374,6 +374,7 @@ This is usually the biggest gap. Companies check DSA before anything else.
 - Communication Using RestClient
 - Declarative Inter-Service Communication Using FeignClient
 - Feign Client Advanced Features
+- RestTemplate vs RestClient vs FeignClient
 
 ---
 
