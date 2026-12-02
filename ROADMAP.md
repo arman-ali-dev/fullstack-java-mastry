@@ -382,6 +382,7 @@ This is usually the biggest gap. Companies check DSA before anything else.
 - What Is Service Discovery?
 - Setup Eureka Server
 - Register & Discover Microservices On Eureka
+- Service Discovery Internals
 
 ---
 
