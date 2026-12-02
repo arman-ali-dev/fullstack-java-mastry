@@ -11,17 +11,17 @@ The complete phase-wise roadmap with topics, subtopics, and progress checklist i
 
 ## Repository Structure
 
-| Folder                     | Description                                                    |
-| --------------------------- | --------------------------------------------------------------- |
-| `phase-1-core-java`         | Java fundamentals, OOP, collections, exception handling, etc.   |
-| `phase-2-dsa`                | Data Structures & Algorithms with Java                          |
-| `phase-3-spring-backend`     | Backend development using Spring / Spring Boot                  |
-| `phase-4-database`           | MongoDB + MySQL — schema design, queries, transactions           |
-| `phase-5-microservices`      | Microservices — communication, discovery, gateway, resilience    |
-| `phase-6-html-css`           | HTML and CSS fundamentals, responsive design                    |
-| `phase-7-javascript`         | Core JavaScript, DOM, async, ES6+                                |
-| `phase-8-react`              | React fundamentals, hooks, routing, state management             |
-| `phase-9-devops`             | Docker, Kubernetes, CI/CD, Redis, hosting                        |
+| Folder                   | Description                                                   |
+| ------------------------ | ------------------------------------------------------------- |
+| `phase-1-core-java`      | Java fundamentals, OOP, collections, exception handling, etc. |
+| `phase-2-dsa`            | Data Structures & Algorithms with Java                        |
+| `phase-3-spring-backend` | Backend development using Spring / Spring Boot                |
+| `phase-4-database`       | MongoDB + MySQL — schema design, queries, transactions        |
+| `phase-5-microservices`  | Microservices — communication, discovery, gateway, resilience |
+| `phase-6-html-css`       | HTML and CSS fundamentals, responsive design                  |
+| `phase-7-javascript`     | Core JavaScript, DOM, async, ES6+                             |
+| `phase-8-react`          | React fundamentals, hooks, routing, state management          |
+| `phase-9-devops`         | Docker, Kubernetes, CI/CD, Redis, hosting                     |
 
 ## How to Navigate
 
