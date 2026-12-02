@@ -376,6 +376,13 @@ This is usually the biggest gap. Companies check DSA before anything else.
 - Feign Client Advanced Features
 - RestTemplate vs RestClient vs FeignClient
 
+### Service Discovery
+
+- The Problem With Microservice Communication
+- What Is Service Discovery?
+- Setup Eureka Server
+- Register & Discover Microservices On Eureka
+
 ---
 
 ## Phase 6 - HTML & CSS
