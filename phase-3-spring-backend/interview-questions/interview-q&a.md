@@ -611,3 +611,169 @@ cross-cutting concerns are functionalities that are common for different parts o
 #### 70. Where does a Filter sit in the request flow?
 
 A Filter sits between the Servlet Container and the DispatcherServlet.
+
+---
+
+#### 71. What is an Interceptor?
+
+An Interceptor is a Spring MVC component that intercepts requests before they reach the controller and can also process them after controller execution.
+<br>
+It provides three main methods: preHandle(), postHandle(), and afterCompletion().
+<br>
+preHandle() executes before the controller, postHandle() executes after the controller but before response rendering, and afterCompletion() executes after the request is completed.
+<br>
+We commonly use interceptors for logging, execution time tracking, auditing, and authorization checks.
+
+---
+
+#### 72. Filter vs Interceptor: what is the difference, and when do you use which?
+
+Both Filter and Interceptor are used to intercept HTTP requests, but they work at different levels.
+<br>
+A Filter is part of the Servlet API and executes before the request reaches the DispatcherServlet.
+<br>
+An Interceptor is part of Spring MVC and executes before and after controller execution.
+<br>
+We use Filters for servlet-level tasks such as CORS handling, request wrapping, and security processing.
+<br>
+We use Interceptors for controller-related tasks such as logging, execution time tracking, and authorization checks.
+
+---
+
+#### 73. How do you create and register an interceptor? (HandlerInterceptor, WebMvcConfigurer, addInterceptors())
+
+To create and register an interceptor in Spring Boot, we follow three steps.
+<br>
+First, we create an interceptor class by implementing the HandlerInterceptor interface and override methods like preHandle() or afterCompletion().
+<br>
+Second, we create a configuration class that implements WebMvcConfigurer.
+<br>
+Finally, we override the addInterceptors() method and register our interceptor using registry.addInterceptor().
+
+---
+
+#### 74. What is Spring AOP?
+
+Spring AOP stands for Aspect-Oriented Programming. It is used to separate cross-cutting concerns from the main business logic of an application.
+
+---
+
+#### 75. What are the types of advice?
+
+Spring AOP provides five main types of advice.
+
+1. Before Advice: Executes before the target method.
+2. After Returning Advice: Executes after the method completes successfully.
+3. After Throwing Advice: Executes when the method throws an exception.
+4. After Advice: Executes after the method completes, whether successfully or with an exception.
+5. Around Advice: Executes before and after the target method and gives us control over its execution using ProceedingJoinPoint.
+
+---
+
+#### 76. @After vs @AfterReturning: what is the difference?
+
+After Returning Advice Executes after the method completes successfully. After Advice Executes after the method completes, whether successfully or with an exception.
+
+---
+
+#### 77. What is JoinPoint and ProceedingJoinPoint?
+
+JoinPoint and ProceedingJoinPoint are interfaces used in Spring AOP to access information about the target method execution.
+
+---
+
+#### 78. What is a pointcut expression?
+
+it specifies where we want to apply our additional logic.
+
+---
+
+#### 79. What is an annotation? How do you create a custom annotation?
+
+An annotation is metadata that provides additional information about classes, methods, fields, or other program elements. To create a custom annotation, we use the @interface keyword.
+
+---
+
+#### 80. What are meta-annotations?
+
+Meta-annotations are annotations that are applied to other annotations. They define the behavior, purpose, and usage of an annotation.
+
+---
+
+#### 81. What is a marker annotation? How is it different from an annotation?
+
+A marker annotation is an annotation that does not contain any members or attributes. It is used to provide a signal or metadata to the compiler or framework. For example, @Override and @Deprecated are marker annotations.
+
+<br>
+
+A normal annotation can contain attributes to provide additional information
+
+---
+
+#### 82. What is JDBC? What is the difference between the JDBC API and a JDBC driver?
+
+JDBC stands for Java Database Connectivity. It is a Java API that allows Java applications to connect and communicate with databases.
+<br>
+Using JDBC, we can establish database connections, execute SQL queries, and perform CRUD operations.
+<br>
+The JDBC API provides standard interfaces and classes, such as Connection, Statement, PreparedStatement, and ResultSet.
+<br>
+A JDBC driver provides the database-specific implementation of these interfaces and enables communication with a particular database, such as MySQL or PostgreSQL.
+<br>
+In simple words, the JDBC API defines how to communicate with a database, while the JDBC driver makes that communication possible.
+
+---
+
+#### 83. How does a Java application connect to MySQL?
+
+A Java application connects to MySQL using JDBC and the MySQL JDBC driver.
+<br>
+First, we add the MySQL Connector/J dependency to our project.
+<br>
+Then, we use DriverManager.getConnection() with the database URL, username, and password to establish a connection.
+<br>
+After that, we create a Statement or PreparedStatement to execute SQL queries.
+<br>
+We use ResultSet to process the retrieved data.
+<br>
+Finally, we close the database resources to avoid resource leaks.
+
+---
+
+#### 84. What is connection pooling? and what is the default pool in Spring Boot?
+
+Connection pooling is a technique where database connections are created in advance and stored in a pool.
+<br>
+Instead of creating a new connection for every request, the application reuses existing connections from the pool.
+<br>
+When a database operation is completed, the connection is returned to the pool for reuse.
+
+---
+
+#### 85. What is Spring JDBC?
+
+Spring JDBC is a module of the Spring Framework that simplifies database operations using JDBC.It reduces boilerplate code of jdbc. Its main component is JdbcTemplate, which provides methods to execute SQL queries and process results.
+
+---
+
+#### 86. What is ORM? What are the responsibilities of an ORM framework?
+
+ORM stands for Object-Relational Mapping. It is a technique that maps Java objects to relational database tables. An ORM framework reduces the need to write repetitive SQL and JDBC code.
+<br>
+Its main responsibilities include:
+
+1. Mapping Java classes to database tables.
+2. Performing CRUD operations.
+3. Generating SQL queries automatically.
+4. Managing relationships between entities.
+5. Supporting transaction management.
+
+---
+
+#### 87. What is Hibernate?
+
+Hibernate is a popular ORM framework in Java that simplifies database operations by mapping Java objects to database tables.
+<br>
+It works on top of JDBC and reduces boilerplate code by handling SQL generation, object mapping, and database operations.
+<br>
+Hibernate also implements the JPA specification, which defines standard rules for ORM.
