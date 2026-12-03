@@ -384,6 +384,11 @@ This is usually the biggest gap. Companies check DSA before anything else.
 - Register & Discover Microservices On Eureka
 - Service Discovery Internals
 
+#### API Gateway
+
+- Problem Without API Gateway
+- API Gateway Architecture
+
 ---
 
 ## Phase 6 - HTML & CSS
