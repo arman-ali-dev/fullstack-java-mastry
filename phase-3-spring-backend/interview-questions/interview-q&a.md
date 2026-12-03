@@ -777,3 +777,116 @@ Hibernate is a popular ORM framework in Java that simplifies database operations
 It works on top of JDBC and reduces boilerplate code by handling SQL generation, object mapping, and database operations.
 <br>
 Hibernate also implements the JPA specification, which defines standard rules for ORM.
+
+---
+
+#### 88. What is JPA? What is the difference between JPA and Hibernate?
+
+JPA stands for Java Persistence API. It is a Java specification that defines a standard way to manage relational database operations using Java objects.
+<br>
+JPA itself does not provide an implementation. It only defines interfaces, annotations, and rules.
+<br>
+Hibernate is a popular ORM framework that implements the JPA specification and provides the actual functionality.
+<br>
+The main difference is that JPA is a specification, whereas Hibernate is an implementation.
+
+---
+
+#### 89. What are @Entity, @Id, EntityManager and EntityManagerFactory?
+
+@Entity is a JPA annotation used to mark a Java class as a database entity. It maps the class to a database table.
+<br>
+@Id is used to define the primary key of an entity.
+<br>
+EntityManager is a JPA interface used to perform database operations on entities. It provides methods like persist, find, merge, and remove.
+<br>
+EntityManagerFactory is a factory interface responsible for creating EntityManager instances.
+
+---
+
+#### 90. What is the difference between Spring ORM and Spring Data JPA?
+
+Spring ORM provides integration between the Spring Framework and ORM technologies like Hibernate and JPA.
+<br>
+Spring Data JPA provides a higher-level repository abstraction that reduces boilerplate code for database operations.
+
+---
+
+#### 91. What is a persistence context? What is the first-level cache?
+
+A persistence context is an environment in JPA where managed entities are tracked by the EntityManager.
+<br>
+The first-level cache is the cache associated with the persistence context.
+<br>
+When we fetch the same entity multiple times using the same EntityManager, Hibernate can return the entity from the first-level cache instead of executing another database query.
+
+---
+
+#### 92. What is dirty checking? How does Hibernate detect a change and run an UPDATE without you calling update()?
+
+Dirty checking is a mechanism in Hibernate that automatically detects changes made to managed entities.
+<br>
+When Hibernate loads an entity, it stores its original state in the persistence context.
+<br>
+If we modify the entity, Hibernate compares its current state with the original snapshot during the flush operation.
+<br>
+If any changes are detected, Hibernate automatically generates and executes the required UPDATE query.
+
+---
+
+#### 93. What is a transaction?
+
+A transaction is a group of database operations that are treated as a single logical unit of work.
+<br>
+Either all operations are completed successfully, or the transaction is rolled back if something fails.
+
+---
+
+#### 94. How does @Transactional work, and what is the self-invocation problem?
+
+@Transactional annotation is used for transaction management in Spring. Internally, Spring uses AOP proxies to manage transactions.
+
+---
+
+#### 95. When does Spring roll back a transaction by default?
+
+By default, Spring rolls back a transaction when an unchecked exception, such as RuntimeException or Error, occurs.
+
+---
+
+#### 96. What is @PersistenceContext?
+
+@PersistenceContext is a JPA annotation used to inject an EntityManager.
+
+---
+
+#### 97. Explain @OneToOne @OneToMany, @ManyToOne and @ManyToMany.
+
+JPA provides four main relationship annotations to define associations between entities.
+
+1. @OneToOne: One entity is associated with exactly one another entity.
+2. @OneToMany: One entity is associated with multiple entities.
+3. @ManyToOne: Multiple entities are associated with one entity.
+4. @ManyToMany: Multiple entities are associated with multiple another entities.
+
+---
+
+#### 98. What is the owning side vs the inverse side of a relationship?
+
+In JPA, the owning side is the side responsible for managing the relationship in the database, including the foreign key or join table mapping.
+<br>
+The inverse side is the opposite side of the relationship. It uses the mappedBy attribute to refer to the owning side.
+
+---
+
+#### 99. What does mappedBy do?
+
+The mappedBy attribute is used on the inverse side of a bidirectional relationship in JPA. It tells Hibernate which field in the owning entity manages the relationship.
+
+---
+
+#### 100. What is the difference between Unidirectional and bidirectional relationship?
+
+a unidirectional relationship means one entity can access the related entity, but the other entity cannot access it directly.
+<br>
+A bidirectional relationship means both entities can access each other.

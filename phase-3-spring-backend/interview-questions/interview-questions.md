@@ -22,7 +22,6 @@
 22. What is a starter dependency?
 23. What are transitive dependencies?
 24. Where does Maven download dependencies from?
-
 25. What is tight coupling?
 26. What is Dependency Injection?
 27. What is IOC? What is the relationship between IoC and DI?
@@ -104,27 +103,25 @@
 90. What is the difference between Spring ORM and Spring Data JPA?
 
 91. What is a persistence context? What is the first-level cache?
-92. What is EntityManager? Explain persist(), find(), merge(), remove() and flush().
-93. What are the entity lifecycle states?
-94. What is dirty checking? How does Hibernate detect a change and run an UPDATE without you calling update()?
-95. What is a transaction? Explain ACID.
-96. How does @Transactional work, and what is the self-invocation problem?
-97. When does Spring roll back a transaction by default? How do you roll back for a checked exception? (rollbackFor)
-98. What is @PersistenceContext?
+92. What is dirty checking? How does Hibernate detect a change and run an UPDATE without you calling update()?
+93. What is a transaction?
+94. How does @Transactional work?
+95. When does Spring roll back a transaction by default?
+96. What is @PersistenceContext?
 
-99. Explain @OneToOne @OneToMany, @ManyToOne and @ManyToMany.
-100. What is the owning side vs the inverse side of a relationship?
-101. What does mappedBy do?
-102. what is the difference between Unidirectional and bidirectional relationship?
+97. Explain @OneToOne @OneToMany, @ManyToOne and @ManyToMany.
+98. What is the owning side vs the inverse side of a relationship?
+99. What does mappedBy do?
+100. What is the difference between Unidirectional and bidirectional relationship?
 
-103. What is cascade in JPA?
-104. What is the difference between LAZY vs EAGER?
-105. What is the default fetch type for @OneToMany, @ManyToMany, @ManyToOne and @OneToOne? Why are they different?
-106. Why should we not use EAGER everywhere?
-107. What is the N+1 problem?
+101. What is cascade in JPA?
+102. What is the difference between LAZY vs EAGER?
+103. What is the default fetch type for @OneToMany, @ManyToMany, @ManyToOne and @OneToOne? Why are they different?
+104. Why should we not use EAGER everywhere?
+105. What is the N+1 problem?
 
-108. What is Spring Data JPA? What problem does it solve?
-109. What is a repository proxy?
-110. What is the repository hierarchy?
-111. What is query derivation? How does a method like findByNameAndAge become a query?
-112. How do pagination and sorting work?
+106. What is Spring Data JPA? What problem does it solve?
+107. What is a repository proxy?
+108. What is the repository hierarchy?
+109. What is query derivation? How does a method like findByNameAndAge become a query?
+110. How do pagination and sorting work?
