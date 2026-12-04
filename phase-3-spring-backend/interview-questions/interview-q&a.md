@@ -890,3 +890,84 @@ The mappedBy attribute is used on the inverse side of a bidirectional relationsh
 a unidirectional relationship means one entity can access the related entity, but the other entity cannot access it directly.
 <br>
 A bidirectional relationship means both entities can access each other.
+
+---
+
+#### 101. What is cascade in JPA?
+
+Cascade in JPA means propagating an operation performed on a parent entity to its related child entities.
+
+---
+
+##### 102. What is the difference between LAZY vs EAGER?
+
+LAZY and EAGER are fetching strategies in JPA that define when related entities are fetched from the database.
+<br>
+In LAZY fetching, related entities are loaded only when we access the relationship.
+<br>
+In EAGER fetching, related entities are fetched as part of loading the parent entity.
+
+---
+
+#### 103. What is the default fetch type for @OneToMany, @ManyToMany, @ManyToOne and @OneToOne? Why are they different?
+
+The default fetch types in JPA are:
+
+- OneToMany: LAZY
+- ManyToMany: LAZY
+- ManyToOne: EAGER
+- OneToOne: EAGER
+
+The main reason for this difference is performance and avoiding unnecessary data loading.
+
+---
+
+#### 104. What is the N+1 problem?
+
+The N+1 problem is a performance issue in Hibernate For example, if we fetch 10 Customers and then access their Orders using lazy loading, Hibernate may execute one query for Customers and 10 separate queries for Orders.
+<br>
+So, the total number of queries becomes 11.
+<br>
+We can solve this problem using JOIN FETCH.
+
+---
+
+#### 105. What is Spring Data JPA? What problem does it solve?
+
+Spring Data JPA is a module of the Spring Data project. It provides a higher-level repository abstraction that reduces boilerplate code for database operations. It also supports query generation from method names, custom queries using @Query, pagination, and sorting.
+
+---
+
+#### 106. What is a repository proxy?
+
+A repository proxy is a runtime-generated object created by Spring Data JPA for repository interfaces.
+<br>
+When we extend JpaRepository Spring data JPA provides implementation using SimpleJpaRepository class, we don't need to provide an implementation class manually.
+
+---
+
+#### 107. What is the repository hierarchy?
+
+The Spring Data JPA repository hierarchy starts with the Repository interface, which acts as a marker interface.
+<br>
+The CrudRepository interface extends Repository and provides basic CRUD operations.
+<br>
+The PagingAndSortingRepository interface also extends Repository and provides pagination and sorting functionality.
+<br>
+The JpaRepository interface extends both CrudRepository and PagingAndSortingRepository and provides additional JPA-specific operations like flushing and batch deletion.
+<br>
+We generally extend JpaRepository in Spring Data JPA applications to get all these features.
+
+---
+
+#### 108. What is query derivation?
+
+Query derivation is a feature of Spring Data JPA that automatically generates queries based on repository method names.
+
+---
+
+#### 109. What is pagination and sorting?
+
+Pagination divides records into smaller pages instead of fetching all records at once. We use PageRequest.of() to specify the page number and page size.
+<br>
+Sorting arranges records in ascending or descending order using the Sort class.

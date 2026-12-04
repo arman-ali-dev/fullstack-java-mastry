@@ -31,33 +31,27 @@
 31. What is a Spring bean?
 32. What is autowiring? How does Spring inject a dependency into a bean?
 33. What is bean scope? What is the default scope?
-
 34. What do @Configuration and @ComponentScan do?
 35. @Component vs @Bean: when do you use each?
 36. What is a BeanDefinition?
 37. What happens if multiple beans of the same type exist? How do @Primary and @Qualifier help, and which one wins?
 38. How does Auto-configuration work?
-
 39. What are request, session and application scopes? Where can they be used?
 40. Eager vs lazy initialization. How do you make the whole application lazy?
 41. Explain the Spring bean lifecycle.
 42. What are @PostConstruct and @PreDestroy? Are destroy callbacks called for prototype beans?
-
 43. What is Spring Boot?
 44. What does SpringApplication.run() do?
 45. What does @SpringBootApplication contain?
-
 46. What is externalized configuration, and why do we need it?
 47. application.properties vs application.yml?
 48. If the same property is defined in multiple places, which one wins?
 49. What are profiles?
 50. @Value vs @ConfigurationProperties: when do you use which?
 51. CommandLineRunner vs ApplicationRunner?
-
 52. What is a Servlet? Why do we need it instead of handling raw HTTP with ServerSocket?
 53. What is a Servlet Container?
 54. External Tomcat vs embedded Tomcat: what is the difference, and why does Spring Boot use embedded Tomcat?
-
 55. What is Spring MVC?
 56. What is DispatcherServlet? and how does it get registered in Spring Boot?
 57. Explain the request flow in Spring MVC.
@@ -66,62 +60,50 @@
 60. @Component vs @Service vs @Repository: what is the difference?
 61. @PathVariable vs @RequestParam vs @RequestBody?
 62. What is the role of Jackson in a Spring Boot REST API?
-
 63. What is an Entity? What does @Entity do?
 64. What is a DTO? Why do we use it?
-
 65. What is ResponseEntity? Why use it instead of returning the object directly?
 66. What is global exception handling?
 67. @ControllerAdvice vs @RestControllerAdvice?
 68. What is a custom exception? Why do we extend RuntimeException and not Exception?
-
 69. What is a Filter? Why do we use Filters, and what are cross-cutting concerns?
 70. Where does a Filter sit in the request flow?
 71. What is an Interceptor?
 72. Filter vs Interceptor: what is the difference, and when do you use which?
 73. How do you create and register an interceptor? (HandlerInterceptor, WebMvcConfigurer, addInterceptors())
-
 74. What is Spring AOP?
 75. What are the types of advice?
 76. @After vs @AfterReturning: what is the difference?
 77. What is JoinPoint and ProceedingJoinPoint?
 78. What is a pointcut expression?
-
 79. What is an annotation? How do you create a custom annotation?
 80. What are meta-annotations?
 81. What is a marker annotation? How is it different from an annotation?
-
 82. What is JDBC? What is the difference between the JDBC API and a JDBC driver?
 83. How does a Java application connect to MySQL?
 84. What is connection pooling? and what is the default pool in Spring Boot?
 85. What is Spring JDBC?
-
 86. What is ORM? What are the responsibilities of an ORM framework?
 87. What is Hibernate?
 88. What is JPA? What is the difference between JPA and Hibernate?
 89. What are @Entity, @Id, EntityManager and EntityManagerFactory?
 90. What is the difference between Spring ORM and Spring Data JPA?
-
 91. What is a persistence context? What is the first-level cache?
 92. What is dirty checking? How does Hibernate detect a change and run an UPDATE without you calling update()?
 93. What is a transaction?
 94. How does @Transactional work?
 95. When does Spring roll back a transaction by default?
 96. What is @PersistenceContext?
-
 97. Explain @OneToOne @OneToMany, @ManyToOne and @ManyToMany.
 98. What is the owning side vs the inverse side of a relationship?
 99. What does mappedBy do?
 100. What is the difference between Unidirectional and bidirectional relationship?
-
 101. What is cascade in JPA?
 102. What is the difference between LAZY vs EAGER?
 103. What is the default fetch type for @OneToMany, @ManyToMany, @ManyToOne and @OneToOne? Why are they different?
-104. Why should we not use EAGER everywhere?
-105. What is the N+1 problem?
-
-106. What is Spring Data JPA? What problem does it solve?
-107. What is a repository proxy?
-108. What is the repository hierarchy?
-109. What is query derivation? How does a method like findByNameAndAge become a query?
-110. How do pagination and sorting work?
+104. What is the N+1 problem?
+105. What is Spring Data JPA? What problem does it solve?
+106. What is a repository proxy?
+107. What is the repository hierarchy?
+108. What is query derivation?
+109. What is pagination and sorting?
