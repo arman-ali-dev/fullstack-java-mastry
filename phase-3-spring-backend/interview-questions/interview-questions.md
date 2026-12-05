@@ -126,6 +126,7 @@
 125. Role vs authority: what is the difference?
 
 126. What is CORS, and how do you configure it in Spring Boot?
+
 127. What is a WebSocket? How is it different from HTTP?
 128. Why did you use WebSocket and not normal REST APIs for chat?
 129. How does the WebSocket connection start?
