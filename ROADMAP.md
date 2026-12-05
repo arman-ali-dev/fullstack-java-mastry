@@ -357,7 +357,7 @@ This is usually the biggest gap. Companies check DSA before anything else.
 
 ## Phase 5 - Microservices
 
-### Microservices Fundamentals & Architecture
+### 1. Fundamentals & Architecture
 
 - Monolith
 - Why Monolith Fails
@@ -365,18 +365,17 @@ This is usually the biggest gap. Companies check DSA before anything else.
 - When to use Microservices and When To Avoid
 - Microservices Architecture
 
-### Microservices Communication
+### 2. Synchronous Communication
 
 - Inter-service Communication
 - Synchronous Communication & Characteristics
-- Asynchronous Communication
 - Communication Using RestTemplate
 - Communication Using RestClient
-- Declarative Inter-Service Communication Using FeignClient
+- Declarative Communication Using FeignClient
 - Feign Client Advanced Features
 - RestTemplate vs RestClient vs FeignClient
 
-### Service Discovery
+### 3. Service Discovery
 
 - The Problem With Microservice Communication
 - What Is Service Discovery?
@@ -384,11 +383,82 @@ This is usually the biggest gap. Companies check DSA before anything else.
 - Register & Discover Microservices On Eureka
 - Service Discovery Internals
 
-#### API Gateway
+### 4. API Gateway
 
 - Problem Without API Gateway
 - API Gateway Architecture
 - API Gateway Implementation
+- Gateway Filters (global, custom, auth, rate limiting)
+
+### 5. Centralized Configuration
+
+- Why Centralized Config?
+- Spring Cloud Config Server
+- Config from Git
+- Refreshing Config Without Restart
+
+### 6. Resilience & Fault Tolerance
+
+- Resilience & Fault Tolerance Overview
+- Timeout / TimeLimiter
+- Retry
+- Circuit Breaker
+- Fallback
+- Bulkhead
+- Rate Limiter
+- Combining Resilience Patterns (Resilience4j)
+
+### 7. Asynchronous Communication & Messaging
+
+- Asynchronous Communication
+- Event-Driven Architecture
+- Message Broker Concepts (queue, topic, producer, consumer)
+- RabbitMQ (exchanges, queues, routing, acknowledgements)
+- Apache Kafka (topics, partitions, consumer groups, offsets)
+- RabbitMQ vs Kafka
+- Handling Failures (retry, dead letter queue, idempotent consumers)
+
+### 8. Data Management
+
+- Database per Service
+- Why Distributed Transactions Are Hard
+- Eventual Consistency
+- Saga Pattern (choreography vs orchestration)
+- Transactional Outbox Pattern
+- CQRS (basic idea)
+
+### 9. Observability
+
+- Logs, Metrics & Traces
+- Centralized Logging
+- Metrics and Monitoring (Actuator, Prometheus, Grafana)
+- Distributed Tracing (Micrometer / OpenTelemetry, Zipkin / Jaeger)
+- Health Checks
+
+### 10. Security in Microservices
+
+- Security Challenges in Microservices
+- JWT Verification at API Gateway
+- Token Propagation Between Services
+- OAuth2 Resource Server (concept)
+- Service-to-Service Security
+
+### 11. Testing & Best Practices
+
+- Testing Microservices (unit, integration)
+- API Versioning
+- Common Microservices Anti-patterns
+
+### 12. Deploying Microservices
+
+- Dockerizing Each Microservice (Dockerfile per service)
+- Running All Services Together with Docker Compose
+- Service Name vs localhost Inside Containers
+- Making Eureka, Config Server and API Gateway Work in Docker
+- Configuration Using Environment Variables and Profiles
+- Startup Order and Health Checks
+- Running RabbitMQ / Kafka / Zipkin in Containers
+- Exposing Only the API Gateway
 
 ---
 
