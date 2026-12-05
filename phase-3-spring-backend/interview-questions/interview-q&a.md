@@ -971,3 +971,131 @@ Query derivation is a feature of Spring Data JPA that automatically generates qu
 Pagination divides records into smaller pages instead of fetching all records at once. We use PageRequest.of() to specify the page number and page size.
 <br>
 Sorting arranges records in ascending or descending order using the Sort class.
+
+---
+
+#### 110. What is Spring Security, and what happens when you just add its dependency?
+
+Spring Security is a security framework for Java applications that provides authentication and authorization.
+<br>
+When we add the Spring Security starter dependency to a Spring Boot application, it automatically applies default security configuration.
+<br>
+By default, all endpoints require authentication, a default login page is provided, HTTP Basic authentication is enabled, and a generated password is printed in the console.
+
+---
+
+#### 111. What is authentication vs authorization? Which one happens first?
+
+Authentication verifies the identity of a user. Authorization determines what resources or operations a user is allowed to access. Authentication generally happens first, followed by authorization.
+
+---
+
+#### 112. What is the Authentication object? What is the difference between its two stages?
+
+Authentication is an interface that represents the authentication information of the current user.
+<br>
+It contains information such as the principal, credentials, authorities, and authentication status.
+<br>
+The Authentication object has two main stages.
+<br>
+Before authentication, it contains the user's credentials, such as username and password, and its authenticated status is false.
+<br>
+After successful authentication, it contains the authenticated user's details and granted authorities, and its authenticated status becomes true.
+
+---
+
+#### 113. What are SecurityContextHolder and SecurityContext?
+
+SecurityContextHolder is a utility class in Spring Security that provides access to the current SecurityContext. SecurityContext stores the Authentication object.
+
+---
+
+#### 114. Stateful vs stateless authentication: what is the difference, and when do you use which?
+
+In stateful authentication, the server maintains the user's session after login. In stateless authentication, the server does not maintain a user session. Instead, after successful login, it generates a token, such as a JWT.
+<br>
+Stateful authentication is commonly used in traditional web applications while stateless authentication is commonly used in REST APIs
+
+---
+
+#### 115. JWT vs opaque token: what is the difference?
+
+JWT and opaque tokens are two types of access tokens used for authentication and authorization. A JWT is a self-contained token that contains claims such as user ID, roles, and expiration time. The server can validate its signature without necessarily contacting a database.
+<br>
+An opaque token is a random string that does not contain readable user information. The server usually needs to look up in database to validate it.
+
+---
+
+#### 116. What is a bearer token?
+
+A bearer token is an access token that allows whoever possesses it to access protected resources, provided the token is valid
+
+---
+
+#### 117. What is UserDetails? Why does Spring Security need it, and what does it contain?
+
+UserDetails is an interface in Spring Security that represents the user's information required for authentication and authorization. We usually implement this interface to connect our application's user entity with Spring Security. Spring Security uses this information during the authentication process to verify the user's credentials and permissions.
+
+---
+
+#### 118. What is UserDetailsService?
+
+UserDetailsService is an interface in Spring Security used to load user information by username. It provides a method called loadUserByUsername(), which returns a UserDetails object.
+<br>
+We usually implement this interface to fetch user details from our database. Spring Security then uses the returned UserDetails object to verify the user's credentials and authorities during authentication.
+
+---
+
+#### 119. How do you configure security in modern Spring Boot?
+
+In modern Spring Boot applications, we configure security using a SecurityFilterChain bean instead of extending WebSecurityConfigurerAdapter, which has been removed.
+
+We use HttpSecurity to configure authentication, authorization, CSRF protection, session management, and other security settings. We can define public endpoints using permitAll(), restrict endpoints using hasRole() or hasAuthority(), and require authentication for other requests.
+
+---
+
+#### 120. Why is PasswordEncoder required, and which one should you use?
+
+PasswordEncoder is an interface in Spring Security used to securely hash passwords before storing them in the database. We should never store plain-text passwords because they can be exposed if the database is leaked.
+<br>
+During registration, we use the encode() method to hash the password. During login, we use matches() to verify the entered password with the stored hash.
+<br>
+Common implementations include BCrypt, Argon2, PBKDF2, and SCrypt. BCryptPasswordEncoder is a widely used choice.
+
+---
+
+#### 121. What is CSRF, and when should you disable it?
+
+#### 122. What is a salt?
+
+A salt is a random value added to a password before hashing. It ensures that even if two users have the same password, their stored password hashes will be different.
+
+---
+
+#### 123. What is SecurityFilterChain?
+
+SecurityFilterChain is an interface in Spring Security that defines the security filters applied to incoming HTTP requests. These filters handle tasks such as authentication, authorization, CSRF protection, and exception handling.
+
+---
+
+#### 124. Explain the flow of a login request in Spring Security.
+
+When a user sends a login request with a username and password, it first reaches the Servlet Container. servlet container forwards the request to DelegatingFilterProxy then DelegatingFilterProxy forwards the request to FilterChainProxy. FilterChainProxy selects the matching SecurityFilterChain based on the request. Then the configured security filters execute in a specific order. These filters handle authentication, authorization, CSRF protection, and other security tasks.
+<br>
+then an authentication filter creates an unauthenticated Authentication object and passes it to the AuthenticationManager.
+<br>
+The AuthenticationManager delegates the authentication process to an appropriate AuthenticationProvider, commonly DaoAuthenticationProvider for username-password authentication.
+<br>
+The provider uses UserDetailsService to load the user from the database and PasswordEncoder to verify the entered password against the stored encoded password.
+<br>
+If the credentials are valid, an authenticated Authentication object is returned and stored in the SecurityContext. The user is then considered authenticated, and the application can return a successful response or generate a JWT token.
+
+---
+
+#### 125. Role vs authority: what is the difference?
+
+In Spring Security, a role represents a user's category or responsibility, such as ADMIN, CUSTOMER, or SELLER. An authority represents a specific permission, such as USER_READ, PRODUCT_CREATE, or PRODUCT_DELETE.
+<br>
+We use hasRole() to check roles and hasAuthority() to check specific permissions.
+<br>
+One important difference is that hasRole("ADMIN") automatically adds the ROLE\_ prefix and checks for ROLE_ADMIN. On the other hand, hasAuthority() checks the exact authority name provided.
