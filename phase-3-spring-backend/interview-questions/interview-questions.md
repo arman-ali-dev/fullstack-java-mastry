@@ -124,14 +124,14 @@
 123. What is SecurityFilterChain?
 124. Explain the flow of a login request in Spring Security.
 125. Role vs authority: what is the difference?
-126. What is CORS, and how do you configure it in Spring Boot?
 
+126. What is CORS, and how do you configure it in Spring Boot?
 127. What is a WebSocket? How is it different from HTTP?
 128. Why did you use WebSocket and not normal REST APIs for chat?
 129. How does the WebSocket connection start?
 130. What is full-duplex communication?
-
 131. What are the disadvantages of WebSocket?
+
 132. How did you implement WebSocket in Spring Boot?
 133. What is STOMP?
 134. How do you send a message to one particular user, and how do you send to a group?
@@ -139,7 +139,6 @@
 136. What is SMTP?
 137. How did you send emails in Spring Boot?
 138. What is the difference between SimpleMailMessage and MimeMessage? When do you use MimeMessageHelper?
-
 139. Where do you store the JWT on the client, and what are the risks?
 140. What is JWT? What does a JWT contain?
 141. What is a signature in JWT?
