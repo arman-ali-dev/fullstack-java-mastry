@@ -1099,3 +1099,65 @@ In Spring Security, a role represents a user's category or responsibility, such 
 We use hasRole() to check roles and hasAuthority() to check specific permissions.
 <br>
 One important difference is that hasRole("ADMIN") automatically adds the ROLE\_ prefix and checks for ROLE_ADMIN. On the other hand, hasAuthority() checks the exact authority name provided.
+
+---
+
+#### 126. What is JWT? What does a JWT contain?
+
+JWT stands for JSON Web Token. It is a compact, URL-safe token format commonly used for authentication and securely transferring information between a client and a server.
+<br>
+A JWT consists of three parts: Header, Payload, and Signature.
+<br>
+The Header contains the token type and signing algorithm. The Payload contains claims such as user ID, roles, issued time, and expiration time. The Signature is used to verify the token's authenticity
+
+---
+
+#### 127. Where do you store the JWT on the client, and what are the risks?
+
+JWT can be stored on the client side using LocalStorage or Cookies.
+
+---
+
+#### 128. What is a signature in JWT?
+
+A signature is the security part of a JWT that verifies the token's authenticity and integrity.
+<br>
+The server generates the signature using the encoded header, encoded payload, and a secret key or private key, depending on the signing algorithm.
+<br>
+When the client sends the JWT back, the server verifies the signature using the corresponding key.
+<br>
+If someone modifies the header or payload, the signature verification fails.
+
+---
+
+#### 129. What is OAuth 2.0?
+
+OAuth 2.0 is an authorization framework that allows third-party applications to access a user's protected resources without sharing the user's password.
+
+---
+
+#### 130. OAuth 2.0 vs OpenID Connect: what is the difference?
+
+OAuth 2.0 is mainly used for authorization, while OpenID Connect is used for authentication.
+
+---
+
+#### 131. Access token vs ID token vs refresh token: what is the difference, and who uses each one?
+
+An Access Token is used by the client application to access protected APIs on behalf of the user.
+<br>
+An ID Token is used by the client application to verify the user's identity. It is part of OpenID Connect and contains user information such as user ID and email.
+<br>
+A Refresh Token is used by the client application to obtain a new Access Token when the current one expires, without asking the user to log in again.
+
+---
+
+#### 132. How does JWT authentication work on every request?
+
+In JWT authentication, the client sends the JWT with every request in the Authorization header using the Bearer scheme.
+<br>
+In Spring Security, a custom JWT filter intercepts the request and extracts the token.
+<br>
+The filter validates the token's signature and expiration. If the token is valid, the application extracts the user's identity and authorities.
+<br>
+Then, it creates an authenticated Authentication object and stores it in the SecurityContextHolder.

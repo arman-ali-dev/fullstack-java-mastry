@@ -125,34 +125,33 @@
 124. Explain the flow of a login request in Spring Security.
 125. Role vs authority: what is the difference?
 
-126. What is CORS, and how do you configure it in Spring Boot?
+126. What is JWT? What does a JWT contain?
+127. Where do you store the JWT on the client, and what are the risks?
+128. What is a signature in JWT?
+129. What is OAuth 2.0?
+130. OAuth 2.0 vs OpenID Connect: what is the difference?
+131. Access token vs ID token vs refresh token: what is the difference, and who uses each one?
+132. How does JWT authentication work on every request?
 
-127. What is a WebSocket? How is it different from HTTP?
-128. Why did you use WebSocket and not normal REST APIs for chat?
-129. How does the WebSocket connection start?
-130. What is full-duplex communication?
-131. What are the disadvantages of WebSocket?
+133. Why do we need automated testing instead of manual testing? What are Arrange, Act and Assert?
+134. Unit test vs integration test: what is the difference?
+135. What are test doubles?
+136. Stubbing vs assertion vs verification: what is the difference?
+137. How do you unit test a service layer using Mockito? Why do we mock the repository?
+138. What is @WebMvcTest? What is MockMvc, and why do we not call the controller method directly?
+139. @Mock vs @MockitoBean vs @WithMockUser: What is the difference?
 
-132. How did you implement WebSocket in Spring Boot?
-133. What is STOMP?
-134. How do you send a message to one particular user, and how do you send to a group?
-135. How do you know who is online or offline?
-136. What is SMTP?
-137. How did you send emails in Spring Boot?
-138. What is the difference between SimpleMailMessage and MimeMessage? When do you use MimeMessageHelper?
-139. Where do you store the JWT on the client, and what are the risks?
-140. What is JWT? What does a JWT contain?
-141. What is a signature in JWT?
-142. JWT vs JWE: what is the difference, and why is JWT (signature) used more often?
-143. What is OAuth 2.0?
-144. How does JWT authentication work on every request?
-145. OAuth 2.0 vs OpenID Connect: what is the difference?
-146. Access token vs ID token vs refresh token: what is the difference, and who uses each one?
-147. How does Spring Boot handle Google login?
-148. Why do we need automated testing instead of manual testing? What are Arrange, Act and Assert?
-149. Unit test vs integration test: what is the difference?
-150. What are test doubles?
-151. Stubbing vs assertion vs verification: what is the difference?
-152. How do you unit test a service layer using Mockito? Why do we mock the repository?
-153. What is @WebMvcTest? What is MockMvc, and why do we not call the controller method directly?
-154. @Mock vs @MockitoBean vs @WithMockUser: What is the difference?
+140. What is a WebSocket? How is it different from HTTP?
+141. Why did you use WebSocket and not normal REST APIs for chat?
+142. How does the WebSocket connection start?
+143. What is full-duplex communication?
+144. What are the disadvantages of WebSocket?
+145. How did you implement WebSocket in Spring Boot?
+146. What is STOMP?
+147. How do you send a message to one particular user, and how do you send to a group?
+148. How do you know who is online or offline?
+
+149. What is SMTP?
+150. How did you send emails in Spring Boot?
+151. What is the difference between SimpleMailMessage and MimeMessage? When do you use MimeMessageHelper?
+152. What is CORS, and how do you configure it in Spring Boot?
