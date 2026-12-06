@@ -133,7 +133,7 @@
 131. Access token vs ID token vs refresh token: what is the difference, and who uses each one?
 132. How does JWT authentication work on every request?
 
-133. Why do we need automated testing instead of manual testing? What are Arrange, Act and Assert?
+133. What is JUnit?
 134. Unit test vs integration test: what is the difference?
 135. What are test doubles?
 136. Stubbing vs assertion vs verification: what is the difference?

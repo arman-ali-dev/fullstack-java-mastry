@@ -1161,3 +1161,23 @@ In Spring Security, a custom JWT filter intercepts the request and extracts the 
 The filter validates the token's signature and expiration. If the token is valid, the application extracts the user's identity and authorities.
 <br>
 Then, it creates an authenticated Authentication object and stores it in the SecurityContextHolder.
+
+---
+
+#### 133. What is JUnit?
+
+JUnit is a popular unit testing framework for Java applications. It is used to write and execute automated test cases to verify whether individual methods or components work as expected.
+
+It provides annotations like @Test, @BeforeEach, @AfterEach, @BeforeAll, and @AfterAll to manage the test lifecycle.
+
+---
+
+#### 134. Unit test vs integration test: what is the difference?
+
+Unit testing means testing an individual class or method independently.
+<br>
+Integration testing means testing multiple component to check whether they work correctly together.
+
+---
+
+#### 135. What are test doubles?
