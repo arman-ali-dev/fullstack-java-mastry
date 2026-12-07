@@ -1181,3 +1181,7 @@ Integration testing means testing multiple component to check whether they work 
 ---
 
 #### 135. What are test doubles?
+
+Test doubles are replacement objects used in testing to replace real dependencies.
+
+---

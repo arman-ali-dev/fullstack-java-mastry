@@ -138,20 +138,21 @@
 135. What are test doubles?
 136. Stubbing vs assertion vs verification: what is the difference?
 137. How do you unit test a service layer using Mockito? Why do we mock the repository?
-138. What is @WebMvcTest? What is MockMvc, and why do we not call the controller method directly?
-139. @Mock vs @MockitoBean vs @WithMockUser: What is the difference?
+138. What is @WebMvcTest?
+139. What is MockMvc?
+140. @Mock vs @MockitoBean vs @WithMockUser: What is the difference?
 
-140. What is a WebSocket? How is it different from HTTP?
-141. Why did you use WebSocket and not normal REST APIs for chat?
-142. How does the WebSocket connection start?
-143. What is full-duplex communication?
-144. What are the disadvantages of WebSocket?
-145. How did you implement WebSocket in Spring Boot?
-146. What is STOMP?
-147. How do you send a message to one particular user, and how do you send to a group?
-148. How do you know who is online or offline?
+141. What is a WebSocket? How is it different from HTTP?
+142. Why did you use WebSocket and not normal REST APIs for chat?
+143. How does the WebSocket connection start?
+144. What is full-duplex communication?
+145. What are the disadvantages of WebSocket?
+146. How did you implement WebSocket in Spring Boot?
+147. What is STOMP?
+148. How do you send a message to one particular user, and how do you send to a group?
+149. How do you know who is online or offline?
 
-149. What is SMTP?
-150. How did you send emails in Spring Boot?
-151. What is the difference between SimpleMailMessage and MimeMessage? When do you use MimeMessageHelper?
-152. What is CORS, and how do you configure it in Spring Boot?
+150. What is SMTP?
+151. How did you send emails in Spring Boot?
+152. What is the difference between SimpleMailMessage and MimeMessage? When do you use MimeMessageHelper?
+153. What is CORS, and how do you configure it in Spring Boot?
