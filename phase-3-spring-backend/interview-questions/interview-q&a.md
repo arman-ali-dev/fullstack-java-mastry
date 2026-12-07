@@ -1185,3 +1185,45 @@ Integration testing means testing multiple component to check whether they work 
 Test doubles are replacement objects used in testing to replace real dependencies.
 
 ---
+
+#### 136. Stubbing vs assertion vs verification: what is the difference?
+
+Stubbing means defining a predefined response for a method call. For example, using Mockito's when().thenReturn().
+<br>
+Assertion means checking whether the actual result matches the expected result. For example, assertEquals().
+<br>
+Verification means checking whether a particular method was called as expected. For example, verify() in Mockito.
+
+---
+
+#### 137. How do you unit test a service layer using Mockito? Why do we mock the repository?
+
+To unit test the service layer, we commonly use JUnit and Mockito.
+<br>
+First, we create a mock object of the repository using @Mock and inject it into the service using @InjectMocks.
+<br>
+Then we can write test cases using @Test annotation.
+
+---
+
+#### 138. What is @WebMvcTest?
+
+The @WebMvcTest annotation is used to test the controller layer in a Spring Boot application.
+<br>
+It loads only the required Spring MVC components instead of loading the complete application context.
+
+---
+
+#### 139. What is MockMvc?
+
+We use MockMvc to perform HTTP requests without starting an actual server.
+
+---
+
+#### 140. @Mock vs @MockitoBean vs @WithMockUser: What is the difference?
+
+@Mock is a Mockito annotation used to create mock objects. It is commonly used in unit testing without loading the Spring context.
+<br>
+@MockitoBean is a Spring testing annotation that creates a mock and registers it in the Spring ApplicationContext, replacing an existing bean when applicable.
+<br>
+@WithMockUser is a Spring Security testing annotation. It provides a mock authenticated user in the SecurityContext for testing secured endpoints.
