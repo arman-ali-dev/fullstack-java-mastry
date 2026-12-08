@@ -1227,3 +1227,119 @@ We use MockMvc to perform HTTP requests without starting an actual server.
 @MockitoBean is a Spring testing annotation that creates a mock and registers it in the Spring ApplicationContext, replacing an existing bean when applicable.
 <br>
 @WithMockUser is a Spring Security testing annotation. It provides a mock authenticated user in the SecurityContext for testing secured endpoints.
+
+---
+
+#### 141. What is a WebSocket? How is it different from HTTP?
+
+WebSocket is a communication protocol that provides persistent, full-duplex communication between a client and a server.
+<br>
+Once the connection is established, both the client and server can send messages to each other independently without creating a new request every time.
+<br>
+HTTP follows a request-response model, where the client sends a request and the server sends a response.
+<br>
+The main difference is that HTTP is generally used for normal API communication, while WebSocket is useful for real-time applications like chat applications, live notifications, and dashboards.
+
+---
+
+#### 142. Why did you use WebSocket and not normal REST APIs for chat?
+
+I used WebSocket instead of only REST APIs because chat applications require real-time, two-way communication.
+<br>
+With REST APIs, the client has to repeatedly send requests to check for new messages, which can cause unnecessary requests and delays.
+
+---
+
+#### 143. How does the WebSocket connection start?
+
+A WebSocket connection starts with an HTTP handshake and then upgrades to a WebSocket connection.
+
+---
+
+#### 144. What is full-duplex communication?
+
+Full-duplex communication means both the client and server can send and receive data at the same time.
+<br>
+For example, in a chat application, both users can send messages to each other simultaneously without waiting for the other person to finish.
+<br>
+WebSocket supports full-duplex communication through a persistent connection.
+
+---
+
+#### 145. What are the advantages of WebSocket?
+
+The main advantages of WebSocket are:
+
+1. It supports real-time communication between the client and server.
+2. It provides full-duplex communication, so both sides can send data simultaneously.
+3. It has low latency because it uses a persistent connection.
+
+---
+
+#### 146. How did you implement WebSocket in Spring Boot?
+
+I implemented WebSocket in Spring Boot using Spring WebSocket and the STOMP protocol.
+<br>
+First, I added the WebSocket dependency and created a configuration class using @EnableWebSocketMessageBroker.
+<br>
+I configured /ws as the connection endpoint, /app as the application destination prefix, and /topic as the message broker prefix.
+<br>
+Then, I created a controller using @MessageMapping to handle incoming messages and @SendTo to broadcast messages to subscribed clients.
+<br>
+On the React side, I used the STOMP client library to establish the connection, subscribe to message destinations, and send messages.
+
+---
+
+#### 147. What is STOMP?
+
+STOMP stands for Simple Text Oriented Messaging Protocol.
+<br>
+It is a messaging protocol that works over WebSocket and provides a structured way to send, receive, and route messages.
+
+---
+
+#### 148. How do you send a message to one particular user, and how do you send to a group?
+
+In Spring Boot, I use SimpMessagingTemplate to send messages to individual users and groups.
+<br>
+For a particular user, I use convertAndSendToUser(). It sends a message to a specific user using their username and a user-specific destination.
+<br>
+For group messaging, I use convertAndSend() with a group destination, such as /topic/group/1. All clients subscribed to that destination receive the message.
+
+---
+
+#### 149. How do you know who is online or offline?
+
+I can track users' online and offline status using WebSocket connection events in Spring Boot. I use SessionConnectedEvent when a user connects and SessionDisconnectEvent when a user disconnects.
+
+---
+
+#### 150. What is SMTP?
+
+SMTP stands for Simple Mail Transfer Protocol.
+<br>
+It is a communication protocol used to send emails from an application to a mail server and between mail servers.
+
+---
+
+#### 151. How did you send emails in Spring Boot?
+
+In Spring Boot, I use Spring Boot Starter Mail to send emails.
+<br>
+First, I add the mail dependency and configure the SMTP server details, such as host, port, username, and password, in the application properties file.
+<br>
+Then, I inject JavaMailSender into my EmailService class.
+<br>
+I create a SimpleMailMessage, set the recipient, subject, and email body, and finally call the send method.
+
+---
+
+#### 152. What is the difference between SimpleMailMessage and MimeMessage? When do you use MimeMessageHelper?
+
+SimpleMailMessage and MimeMessage are both used to send emails in Spring Boot.
+<br>
+SimpleMailMessage is used for basic plain-text emails, such as OTPs and simple notifications.
+<br>
+MimeMessage is used for advanced emails. It supports HTML content, attachments, and embedded images.
+<br>
+I use SimpleMailMessage when I need to send a basic text email, and MimeMessage when I need a rich HTML email or attachments.

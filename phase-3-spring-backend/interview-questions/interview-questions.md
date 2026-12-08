@@ -107,7 +107,6 @@
 107. What is the repository hierarchy?
 108. What is query derivation?
 109. What is pagination and sorting?
-
 110. What is Spring Security, and what happens when you just add its dependency?
 111. What is authentication vs authorization? Which one happens first?
 112. What is the Authentication object? What is the difference between its two stages?
@@ -124,7 +123,6 @@
 123. What is SecurityFilterChain?
 124. Explain the flow of a login request in Spring Security.
 125. Role vs authority: what is the difference?
-
 126. What is JWT? What does a JWT contain?
 127. Where do you store the JWT on the client, and what are the risks?
 128. What is a signature in JWT?
@@ -132,7 +130,6 @@
 130. OAuth 2.0 vs OpenID Connect: what is the difference?
 131. Access token vs ID token vs refresh token: what is the difference, and who uses each one?
 132. How does JWT authentication work on every request?
-
 133. What is JUnit?
 134. Unit test vs integration test: what is the difference?
 135. What are test doubles?
@@ -141,17 +138,15 @@
 138. What is @WebMvcTest?
 139. What is MockMvc?
 140. @Mock vs @MockitoBean vs @WithMockUser: What is the difference?
-
 141. What is a WebSocket? How is it different from HTTP?
 142. Why did you use WebSocket and not normal REST APIs for chat?
 143. How does the WebSocket connection start?
 144. What is full-duplex communication?
-145. What are the disadvantages of WebSocket?
+145. What are the advantages of WebSocket?
 146. How did you implement WebSocket in Spring Boot?
 147. What is STOMP?
 148. How do you send a message to one particular user, and how do you send to a group?
 149. How do you know who is online or offline?
-
 150. What is SMTP?
 151. How did you send emails in Spring Boot?
 152. What is the difference between SimpleMailMessage and MimeMessage? When do you use MimeMessageHelper?
