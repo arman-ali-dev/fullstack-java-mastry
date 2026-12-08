@@ -568,7 +568,7 @@ We use ResponseEntity instead of returning an object directly when we need more 
 
 ---
 
-#### 66. What is global exception handling? How do
+#### 66. What is global exception handling?
 
 Global exception handling is a mechanism used to handle exceptions from different parts of applications.
 <br>
