@@ -13,10 +13,9 @@
 - Arrays
 - Methods
 - Scope and lifetime of variables
-- String basics
+- String basics (immutability, String pool, StringBuilder vs StringBuffer)
 - Wrapper classes
 - Generics basics
-- Scanner class
 
 ### OOP Concepts
 
@@ -32,8 +31,17 @@
 - Final Keyword
 - Instanceof Operator
 - Upcasting and Downcasting
-- Object Class
+- Object Class (equals, hashCode, toString)
 - Inner Classes
+
+### Design Principles and Patterns
+
+- SOLID Principles
+- Singleton
+- Factory
+- Builder
+- Strategy
+- Observer
 
 ### Collections Framework
 
@@ -86,22 +94,16 @@
 - Optional Class
 - Date and Time API
 - var Keyword
-- Immutable Collections
-- String Methods
 - Switch Expressions
 - Records
-- Sealed Classes
-- Stream API Improvements
-- Pattern Matching
-- Text Blocks
 
 ### Java Memory Management
 
 - What is memory management
 - JVM memory areas
-- Class loader?
+- Class loader
 - String pool
-- garbage collection
+- Garbage collection
 - OutOfMemoryError and StackOverflowError
 
 ---
@@ -110,12 +112,24 @@
 
 This is usually the biggest gap. Companies check DSA before anything else.
 
+### Basics
+
+- Time and Space Complexity (Big O)
+- Recursion basics
+
 ### Arrays and Strings
 
-- Sliding window technique
 - Two pointers approach
+- Sliding window technique
 - Prefix sum
 - Kadane's algorithm
+
+### Hashing
+
+- HashMap and HashSet for frequency counting
+- Two Sum using HashMap
+- Anagram and duplicate problems
+- Subarray sum using prefix sum and HashMap
 
 ### Linked Lists
 
@@ -131,6 +145,12 @@ This is usually the biggest gap. Companies check DSA before anything else.
 - Implement stack using queue and vice versa
 - Next greater element
 
+### Recursion and Backtracking
+
+- Subsets
+- Permutations
+- Combination Sum
+
 ### Trees
 
 - Binary tree traversals: inorder, preorder, postorder, level order
@@ -138,26 +158,23 @@ This is usually the biggest gap. Companies check DSA before anything else.
 - Height, diameter of tree
 - Lowest Common Ancestor
 
+### Heap
+
+- PriorityQueue in Java
+- Kth largest / smallest element
+- Top K frequent elements
+
 ### Graphs
 
 - BFS and DFS traversal
 - Detect cycle in directed and undirected graph
 - Topological sort
-- Shortest path: Dijkstra, Bellman-Ford
-
-### Dynamic Programming
-
-- Memoization vs Tabulation
-- 0/1 Knapsack
-- Longest Common Subsequence
-- Longest Increasing Subsequence
-- Coin change problem
+- Shortest path: Dijkstra
 
 ### Sorting and Searching
 
 - Binary search and its variations
 - Merge sort, Quick sort
-- Counting sort
 
 ---
 
@@ -183,16 +200,18 @@ This is usually the biggest gap. Companies check DSA before anything else.
 - Bean scopes: Singleton, Prototype, Request, Session
 - ApplicationContext vs BeanFactory
 - @Component, @Service, @Repository, @Configuration, @Bean
-- Aspect-Oriented Programming (AOP): cross-cutting concerns, @Aspect, @Before, @After, @Around, @Pointcut expressions, weaving (compile-time vs runtime)
+- @Primary and @Qualifier
+- Aspect-Oriented Programming (AOP): cross-cutting concerns, @Aspect, @Before, @After, @Around, @Pointcut expressions
 
 ### Spring Boot Essentials
 
 - Auto-configuration (how Spring Boot decides beans automatically)
 - application.properties / application.yml and profiles
 - Starter dependencies
-- Spring Boot Actuator (health checks, metrics)
 - Externalized configuration with @Value and @ConfigurationProperties
-- Custom auto-configuration and conditional beans (@Conditional, @ConditionalOnProperty)
+- Spring Boot Actuator (health checks, metrics)
+- Logging (SLF4J, Logback, log levels, logging to file)
+- Lombok (@Getter, @Setter, @Data, @Builder, @RequiredArgsConstructor)
 
 ### Spring MVC Architecture
 
@@ -200,6 +219,7 @@ This is usually the biggest gap. Companies check DSA before anything else.
 - @Controller vs @RestController
 - @RequestMapping, @GetMapping, @PostMapping, @PutMapping, @DeleteMapping
 - @PathVariable, @RequestParam, @RequestBody, @ResponseBody
+- Filters and Interceptors
 
 ### REST API Development
 
@@ -209,149 +229,162 @@ This is usually the biggest gap. Companies check DSA before anything else.
 - Pagination and sorting (Pageable, Sort)
 - ResponseEntity and proper HTTP status codes
 - API versioning strategies
-- HATEOAS basics
+- API documentation with Swagger / OpenAPI
+- File upload and download (MultipartFile)
 
 ### Spring Data JPA and Hibernate
 
 - Entity mapping (@Entity, @Id, @Column, @Table)
 - Relationships: One-to-One, One-to-Many, Many-to-Many
+- Cascade types and fetch types
 - Repository pattern: JpaRepository, CrudRepository
-- JPQL and native queries
+- Query derivation, JPQL and native queries
 - Lazy vs Eager loading (N+1 problem)
 - Transaction management (@Transactional, propagation, isolation levels)
-- Second-level caching (Hibernate + Ehcache/Redis)
-- Query optimization and entity graphs
+- Entity graphs and query optimization
 
-### Spring Security (Advanced)
+### Spring Security
 
 - Authentication vs Authorization
 - Security filter chain internals
+- UserDetailsService and password encoding (BCrypt)
 - JWT implementation from scratch (access + refresh tokens)
-- Role-based and permission-based access control (RBAC, method security with @PreAuthorize/@PostAuthorize)
-- OAuth2 and OpenID Connect (Authorization Code flow, resource server, auth server)
-- Password encoding (BCrypt, Argon2)
+- Role-based access control (method security with @PreAuthorize)
+- OAuth2 and OpenID Connect (Authorization Code flow, Google login, resource server)
 - CORS and CSRF handling
-- Custom authentication providers and filters
-- Securing microservices with a central identity provider (Keycloak basics)
+- Custom authentication filters
 
-### Reactive Programming (Spring WebFlux)
+### Common Backend Features
 
-- Imperative vs reactive programming model
-- Mono, Flux, and the Reactive Streams spec
-- WebClient for non-blocking HTTP calls
-- R2DBC for reactive database access
-- Backpressure handling
-
-### Messaging and Event-Driven Architecture
-
-- Apache Kafka basics: producers, consumers, topics, partitions
-- Spring Kafka integration
-- RabbitMQ basics and Spring AMQP
-- Event-driven vs request-driven design
-- Idempotency and message ordering concerns
-
-### Batch Processing
-
-- Spring Batch: Jobs, Steps, ItemReader/Processor/Writer
-- Chunk-oriented processing
-- Scheduling batch jobs
+- Sending emails (JavaMailSender, SMTP, HTML mail)
+- Scheduling tasks (@Scheduled, cron expressions)
+- Asynchronous execution (@Async)
+- WebSocket (STOMP, SockJS, real-time chat)
+- Handling configuration for different environments
 
 ### Testing
 
 - Unit testing with JUnit 5
 - Mocking with Mockito
 - @WebMvcTest, @DataJpaTest, @SpringBootTest
-- Integration testing with TestContainers
-- Contract testing basics (Spring Cloud Contract)
+- Integration testing with Testcontainers
 
 ---
 
-## Phase 4 - Databases (MongoDB + MySQL Deep Dive)
+## Phase 4 - Database
 
-### MongoDB Basics
+### 1. Database Fundamentals
 
-- Document-oriented model: collections, documents, BSON
-- CRUD operations: insertOne, find, updateOne, deleteOne and their bulk variants
-- Query operators: comparison ($eq, $gt, $lt), logical ($and, $or, $not), element ($exists, $type)
-- Schema design principles: embedding vs referencing
-- Indexes: single-field, compound, and their effect on query performance
-- Aggregation pipeline basics: $match, $group, $project, $sort, $limit
-- Connecting MongoDB with Spring Boot using Spring Data MongoDB
-- MongoTemplate vs MongoRepository
+- What is a Database and DBMS
+- RDBMS vs NoSQL (overview)
+- Tables, Rows, Columns
+- MySQL Installation and Workbench
+- SQL Categories (DDL, DML, DQL, DCL, TCL)
+- Creating Database and Tables
+- SQL Data Types (numeric, string, date/time, boolean)
+- NULL and Its Behavior
 
-### MySQL
+### 2. Keys, Constraints and Relationships
 
-#### Database Fundamentals
+- Primary Key and Composite Key
+- Foreign Key
+- Candidate, Alternate and Surrogate Keys
+- Constraints (NOT NULL, UNIQUE, DEFAULT, CHECK, AUTO_INCREMENT)
+- Cascading Rules (ON DELETE, ON UPDATE)
+- One-to-One, One-to-Many, Many-to-Many (join table)
 
-- Database
-- DBMS
-- Types of Databases
-- Relational DB with Example
-- Non-Relational DB with Example
-- SQL
-- MySQL
-- Table
-- Column
-- Row
-- Creating Our First Database
-- Creating Our First Table
-- SQL Datatypes
-- Database Related Queries
-- Table Related Queries
-- Keys Primary Key and Foreign Key
-- Constraints
-- Revisiting Foreign Keys
-- Cascading Foreign Keys
-- Normalization 1NF, 2NF, 3NF
+### 3. SQL Basics and CRUD
 
-#### SQL Basics & CRUD
+- INSERT, UPDATE, DELETE
+- SELECT, WHERE and Operators (AND, OR, IN, BETWEEN, LIKE, IS NULL)
+- ORDER BY, LIMIT, OFFSET
+- DISTINCT
+- Aggregate Functions (COUNT, SUM, AVG, MIN, MAX)
+- GROUP BY and HAVING
+- WHERE vs HAVING
+- Logical Order of SQL Execution
+- Common Functions (string, date, numeric, CASE, COALESCE, IFNULL)
 
-- SELECT Command
-- INSERT Command
-- SELECT Command in Detail
-- WHERE Clause
-- Operators
-- LIMIT Clause
-- ORDER BY Clause
-- Aggregate Functions
-- GROUP BY Clause
-- HAVING Clause
-- General Order of SQL Commands
-- UPDATE Command
-- DELETE Command
-- Practice Questions
+### 4. Joins and Combining Data
 
-#### SQL Advanced Querying
+- INNER JOIN
+- LEFT JOIN and RIGHT JOIN
+- FULL OUTER JOIN (workaround in MySQL)
+- CROSS JOIN
+- SELF JOIN
+- Joining Multiple Tables
+- UNION and UNION ALL
+- INTERSECT and EXCEPT (idea)
 
-- ALTER Command
-- CHANGE and MODIFY Commands
-- TRUNCATE Command
-- JOINS in SQL
-- UNION in SQL
-- SQL Subqueries
-- MySQL Views
-- Practice Questions
-- Composite Queries / Combining Multiple SQL Concepts
+### 5. Advanced Querying
 
-#### Database Performance & Important Concepts
+- Subqueries (scalar, row, table, correlated)
+- IN vs EXISTS
+- Views
+- CTE (WITH clause), Recursive CTE (basic idea)
+- Window Functions (ROW_NUMBER, RANK, DENSE_RANK, LAG, LEAD)
+- PARTITION BY and Running Totals
+- Pagination Queries
 
-- Indexes Basic Concept
-- Composite Indexes
-- EXPLAIN Basic Query Execution Plan
-- Transactions
-- ACID Properties
-- COMMIT
-- ROLLBACK
-- SAVEPOINT
-- Isolation Levels Basic Understanding
-- Row-Level vs Table-Level Locking Basic Understanding
-- Deadlocks Basic Understanding
+### 6. Database Design
 
-### SQL vs NoSQL
+- ER Diagram (entities, attributes, relationships)
+- Normalization (1NF, 2NF, 3NF, BCNF)
+- Denormalization and When to Use It
+- Designing a Real Schema (e-commerce, chat app, library)
+- Naming Conventions and Best Practices
+- Soft Delete vs Hard Delete
+- Auditing Columns (created_at, updated_at)
 
-- When to choose relational vs document-based storage
-- Trade-offs: consistency vs flexibility vs scalability
-- Polyglot persistence in real-world applications
+### 7. Indexes and Query Performance
+
+- What is an Index and How a B+ Tree Index Works
+- Clustered vs Non-Clustered Index
+- Single-Column, Composite and Unique Indexes
+- Leftmost Prefix Rule
+- Covering Index
+- When Indexes Help and When They Hurt
+- EXPLAIN and Query Execution Plan
+- Common Slow Query Causes (SELECT \*, functions on indexed column, missing index)
+- N+1 Query Problem
+
+### 8. Transactions and Concurrency
+
+- Transactions and ACID
+- COMMIT, ROLLBACK, SAVEPOINT
+- Concurrency Problems (dirty read, non-repeatable read, phantom read)
+- Isolation Levels
+- Locking (row-level, table-level, shared and exclusive)
+- Deadlocks
+- Optimistic vs Pessimistic Locking
+- MVCC (basic idea)
+
+### 9. Stored Logic and Database Objects
+
+- Stored Procedures
+- Functions
+- Triggers
+- Views vs Materialized Views (idea)
+- Sequences and Auto-increment Strategies
+
+### 10. MySQL Internals (Essentials)
+
+- Storage Engines (InnoDB vs MyISAM)
+- Character Sets and Collation
+- Users, Roles and Privileges
+- Backup and Restore (mysqldump)
+- Slow Query Log
+- SQL Injection and PreparedStatement
+
+### 11. SQL Practice
+
+- Second / Nth Highest Salary
+- Find and Delete Duplicate Rows
+- Employees Earning More Than Their Manager
+- Department-wise Highest Salary
+- Customers Who Never Ordered (LEFT JOIN + NULL)
+- Top N per Group (window functions)
+- Queries on Your Own Project Schema
 
 ---
 
@@ -424,8 +457,6 @@ This is usually the biggest gap. Companies check DSA before anything else.
 - Why Distributed Transactions Are Hard
 - Eventual Consistency
 - Saga Pattern (choreography vs orchestration)
-- Transactional Outbox Pattern
-- CQRS (basic idea)
 
 ### 9. Observability
 
@@ -440,13 +471,11 @@ This is usually the biggest gap. Companies check DSA before anything else.
 - Security Challenges in Microservices
 - JWT Verification at API Gateway
 - Token Propagation Between Services
-- OAuth2 Resource Server (concept)
 - Service-to-Service Security
 
 ### 11. Testing & Best Practices
 
 - Testing Microservices (unit, integration)
-- API Versioning
 - Common Microservices Anti-patterns
 
 ### 12. Deploying Microservices
@@ -469,11 +498,11 @@ This is usually the biggest gap. Companies check DSA before anything else.
 - Document structure: DOCTYPE, html, head, body
 - Semantic elements: header, nav, main, section, article, aside, footer
 - Text elements, lists, tables
-- Forms: input types, labels, fieldsets, form validation attributes
-- Links, images, and media embedding (audio, video)
+- Forms: input types, labels, form validation attributes
+- Links, images, and media embedding
 - Attributes: id, class, data-\* attributes
-- Accessibility basics: alt text, ARIA roles, semantic structure for screen readers
-- Meta tags: viewport, charset, SEO-relevant tags
+- Accessibility basics: alt text, semantic structure
+- Meta tags: viewport, charset
 
 ### CSS Fundamentals
 
@@ -489,8 +518,6 @@ This is usually the biggest gap. Companies check DSA before anything else.
 - CSS variables (custom properties)
 - Transitions and animations: keyframes, timing functions
 - Typography: font-family, line-height, letter-spacing, web fonts
-- CSS methodologies: BEM naming convention
-- Preprocessors: SCSS/SASS basics variables, nesting, mixins
 - Utility-first CSS: Tailwind CSS fundamentals
 
 ---
@@ -542,14 +569,12 @@ This is usually the biggest gap. Companies check DSA before anything else.
 - Template literals
 - Modules: import/export
 - Classes: constructor, methods, inheritance with extends/super
-- Generators and iterators (conceptual understanding)
 - Optional chaining and nullish coalescing
 
 ### Tooling Basics
 
-- npm/yarn package management
+- npm package management
 - Understanding package.json
-- Basic bundler concepts (Vite/Webpack)
 
 ---
 
@@ -558,8 +583,8 @@ This is usually the biggest gap. Companies check DSA before anything else.
 ### React Fundamentals
 
 - JSX syntax and how it compiles to JavaScript
-- Functional components vs class components (functional-first approach)
-- Props: passing data, prop types, default props
+- Functional components
+- Props: passing data, default props
 - Rendering lists with keys
 - Conditional rendering patterns
 
@@ -575,11 +600,10 @@ This is usually the biggest gap. Companies check DSA before anything else.
 
 ### Component Design
 
-- Component composition vs inheritance
+- Component composition
 - Controlled vs uncontrolled components
 - Lifting state up
-- Container/Presentational component pattern
-- Folder structure / project architecture: feature-based vs type-based organization, scaling component structure as the app grows
+- Folder structure: feature-based vs type-based organization
 
 ### Routing
 
@@ -591,7 +615,6 @@ This is usually the biggest gap. Companies check DSA before anything else.
 
 - Context API for global state
 - Introduction to Redux Toolkit: store, slices, actions, reducers
-- Zustand as a lightweight alternative
 - When to reach for a state management library vs local state
 
 ### Forms in React
@@ -606,7 +629,7 @@ This is usually the biggest gap. Companies check DSA before anything else.
 - Axios interceptors: attaching JWT tokens, refresh-token flow, centralized error handling
 - Introduction to React Query (TanStack Query): caching, refetching, mutations
 - Handling loading and error states
-- API service layer: organizing API calls into a reusable layer instead of scattering fetch/axios calls across components
+- API service layer: organizing API calls into a reusable layer
 
 ### Error Handling
 
@@ -622,12 +645,10 @@ This is usually the biggest gap. Companies check DSA before anything else.
 ### Debugging Tools
 
 - React DevTools: inspecting component tree, props, and state
-- Profiler tab: identifying unnecessary re-renders and performance bottlenecks
 
 ### Testing
 
-- Component testing with React Testing Library
-- Jest basics for unit testing
+- Component testing with React Testing Library and Jest
 
 ### Build and Deployment
 
@@ -667,7 +688,6 @@ This is usually the biggest gap. Companies check DSA before anything else.
 - GitHub Actions basics
 - Writing a workflow for a full stack app (backend + frontend)
 - Automated testing and deployment
-- Jenkins basics
 
 ### Redis and Caching
 
@@ -682,3 +702,38 @@ This is usually the biggest gap. Companies check DSA before anything else.
 - Deploying React frontend (Vercel/Netlify)
 - Environment configuration across dev/staging/prod
 - Basics of Nginx as a reverse proxy
+
+---
+
+## Phase 10 - Developer Tools
+
+### Git and GitHub
+
+- What is version control and why we need it
+- Git installation and configuration
+- Repository, working directory, staging area, commit
+- init, clone, add, commit, status, log, diff
+- Branching: branch, checkout/switch, merge
+- Merge conflicts and how to resolve them
+- Remote repositories: remote, push, pull, fetch
+- GitHub: creating a repo, README, .gitignore
+- Pull requests and code review basics
+- Feature branch workflow
+- Undoing changes: restore, reset, revert, stash
+- Rebase vs merge (idea)
+- SSH key / token setup for GitHub
+- Keeping secrets out of Git (.gitignore, env files)
+
+### Linux Command Line Basics
+
+- File system structure and navigation (pwd, ls, cd)
+- Files and directories (mkdir, touch, cp, mv, rm)
+- Viewing files (cat, less, head, tail, tail -f for logs)
+- Searching (grep, find)
+- Permissions and ownership (chmod, chown)
+- Processes (ps, top, kill)
+- Network basics (curl, ping, netstat/ss, ports)
+- Environment variables and the PATH
+- Package manager basics (apt)
+- SSH into a remote server and file transfer (scp)
+- Shell scripting basics
