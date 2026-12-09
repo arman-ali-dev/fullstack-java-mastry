@@ -376,16 +376,6 @@ This is usually the biggest gap. Companies check DSA before anything else.
 - Slow Query Log
 - SQL Injection and PreparedStatement
 
-### 11. SQL Practice
-
-- Second / Nth Highest Salary
-- Find and Delete Duplicate Rows
-- Employees Earning More Than Their Manager
-- Department-wise Highest Salary
-- Customers Who Never Ordered (LEFT JOIN + NULL)
-- Top N per Group (window functions)
-- Queries on Your Own Project Schema
-
 ---
 
 ## Phase 5 - Microservices
