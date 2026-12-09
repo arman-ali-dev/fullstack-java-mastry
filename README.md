@@ -1,6 +1,6 @@
 # Fullstack Java Mastery
 
-A structured, in-depth learning repository covering Core Java, Data Structures & Algorithms, Backend Development (Spring), Microservices, Databases, and Full Stack Web Development (HTML, CSS, JavaScript, React) plus DevOps.
+A structured, in-depth learning repository covering Core Java, Data Structures & Algorithms, Backend Development (Spring), Databases, Microservices, Full Stack Web Development (HTML, CSS, JavaScript, React), DevOps, and Developer Tools (Git, Linux).
 
 This repo documents my complete journey from Java fundamentals to becoming a full stack java engineer — with notes, code, and hands-on practice at every phase.
 
@@ -11,17 +11,18 @@ The complete phase-wise roadmap with topics, subtopics, and progress checklist i
 
 ## Repository Structure
 
-| Folder                   | Description                                                   |
-| ------------------------ | ------------------------------------------------------------- |
-| `phase-1-core-java`      | Java fundamentals, OOP, collections, exception handling, etc. |
-| `phase-2-dsa`            | Data Structures & Algorithms with Java                        |
-| `phase-3-spring-backend` | Backend development using Spring / Spring Boot                |
-| `phase-4-database`       | MongoDB + MySQL — schema design, queries, transactions        |
-| `phase-5-microservices`  | Microservices — communication, discovery, gateway, resilience |
-| `phase-6-html-css`       | HTML and CSS fundamentals, responsive design                  |
-| `phase-7-javascript`     | Core JavaScript, DOM, async, ES6+                             |
-| `phase-8-react`          | React fundamentals, hooks, routing, state management          |
-| `phase-9-devops`         | Docker, Kubernetes, CI/CD, Redis, hosting                     |
+| Folder                   | Description                                                                          |
+| ------------------------ | ------------------------------------------------------------------------------------ |
+| `phase-1-core-java`      | Java fundamentals, OOP, design principles, collections, exceptions, concurrency      |
+| `phase-2-dsa`            | Data Structures & Algorithms with Java                                               |
+| `phase-3-spring-backend` | Spring Boot, REST APIs, JPA, Security (JWT, OAuth2), WebSocket, mail, testing        |
+| `phase-4-database`       | MySQL — SQL queries, joins, schema design, indexes, transactions                     |
+| `phase-5-microservices`  | Microservices — communication, discovery, gateway, resilience, messaging, deployment |
+| `phase-6-html-css`       | HTML and CSS fundamentals, responsive design, Tailwind                               |
+| `phase-7-javascript`     | Core JavaScript, DOM, async, ES6+                                                    |
+| `phase-8-react`          | React fundamentals, hooks, routing, state management                                 |
+| `phase-9-devops`         | Docker, Kubernetes, CI/CD, Redis, hosting                                            |
+| `phase-10-dev-tools`     | Git and GitHub, Linux command line basics                                            |
 
 ## How to Navigate
 
