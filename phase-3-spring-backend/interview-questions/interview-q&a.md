@@ -590,7 +590,7 @@ Both @ControllerAdvice and @RestControllerAdvice are used for global exception h
 
 #### 68. What is a custom exception? Why do we extend RuntimeException and not Exception?
 
-A custom exception is a user-defined exception created to handle application-specific errors, such as UserNotFoundException or ProductNotFoundException.
+A custom exception is an exception used to handle application-specific errors, such as or ProductNotFoundException.
 <br>
 We commonly extend RuntimeException because it is an unchecked exception. The compiler does not force us to handle or declare it in every method.
 
@@ -616,7 +616,9 @@ A Filter sits between the Servlet Container and the DispatcherServlet.
 
 #### 71. What is an Interceptor?
 
-An Interceptor is a Spring MVC component that intercepts requests before they reach the controller and can also process them after controller execution.
+An Interceptor is a Spring MVC component that is used to intercept requests and responses.
+<br>
+It can execute before the request reaches the controller and it can also process response after controller execution.
 <br>
 It provides three main methods: preHandle(), postHandle(), and afterCompletion().
 <br>
@@ -696,7 +698,7 @@ An annotation is metadata that provides additional information about classes, me
 
 #### 80. What are meta-annotations?
 
-Meta-annotations are annotations that are applied to other annotations. They define the behavior, purpose, and usage of an annotation.
+Meta-annotations are annotations that are applied to other annotations. For example, @RestController is a meta-annotation because it combines @Controller and @ResponseBody.
 
 ---
 
