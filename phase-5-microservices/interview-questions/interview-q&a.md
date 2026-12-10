@@ -121,3 +121,121 @@ First, I add the OpenFeign dependency and enable it using @EnableFeignClients.
 Then, I create an xz interface using the @FeignClient annotation and define API methods using mappings like @GetMapping or @PostMapping.
 <br>
 Finally, I inject that interface into my service class and call its methods directly.
+
+---
+
+#### 12. How do you configure timeouts, retry, logging and error handling in Feign?
+
+1. Timeout: We use connectTimeout and readTimeout in application.yml to control how long Feign waits for a connection and a response.
+2. Retry: We can configure a custom Retryer bean to retry failed requests. Spring Cloud OpenFeign disables retries by default.
+3. Logging: We enable Feign logging using Logger.Level. It supports BASIC, HEADERS, and FULL logging levels.
+4. Error Handling: We can implement the ErrorDecoder interface to handle HTTP error responses and convert them into custom exceptions. We can also use fallback or fallbackFactory to provide fallback responses when a service call fails.
+
+---
+
+#### 13. RestTemplate vs RestClient vs FeignClient: what is the difference, and when do you use which?
+
+RestTemplate, RestClient, and FeignClient are used to communicate between microservices, but they work differently.
+
+1. RestTemplate: It is an older synchronous HTTP client. We use methods like getForObject() and postForObject() to send requests. It is now in maintenance mode.
+2. RestClient: It is a modern synchronous HTTP client introduced in Spring Framework 6.1. It provides a fluent API and is recommended for new synchronous HTTP calls.
+3. FeignClient: It is a declarative HTTP client provided by Spring Cloud OpenFeign. We define an interface using annotations like @FeignClient, @GetMapping, and @PostMapping, and Spring generates the implementation automatically.
+
+When to use which?
+
+1. I use RestTemplate mainly in older projects.
+2. I prefer RestClient for simple synchronous HTTP communication in new Spring applications.
+3. I prefer FeignClient in microservices architecture because it reduces boilerplate code and integrates well with Eureka and Spring Cloud LoadBalancer.
+
+---
+
+#### 14. What problems come with hardcoded service URLs in microservices?
+
+Hardcoding service URLs in microservices creates several problems.
+
+1. Deployment issues: If a service URL or port changes, we need to update the URL and redeploy the application.
+2. Scaling issues: If multiple instances of a service are running, a hardcoded URL usually points to only one instance.
+3. Environment management: Development, testing, and production environments may have different URLs, which makes configuration difficult.
+
+---
+
+#### 15. What is service discovery?
+
+Service Discovery is a mechanism that helps microservices find each other without hardcoding their IP addresses or URLs.
+<br>
+For example, suppose an Order Service needs to communicate with a Payment Service. Instead of writing the Payment Service URL manually, it can discover the service through a Service Registry.
+<br>
+Netflix Eureka is a popular service discovery tool. It provides a Service Registry.
+<br>
+Each microservice registers itself with the Eureka Server. When one service needs another service, it can find its available instances through Eureka.
+<br>
+We can also use Spring Cloud LoadBalancer to distribute requests among available instances.
+
+---
+
+#### 16. Client-side discovery vs server-side discovery: what is the difference?
+
+---
+
+#### 17. How do you set up a Eureka Server?
+
+To set up a Eureka Server in Spring Boot, I follow these steps:
+
+1. First, I create a separate Spring Boot project and add the spring-cloud-starter-netflix-eureka-server dependency.
+2. Then, I add the @EnableEurekaServer annotation to the main application class to enable Eureka Server functionality.
+3. In application.yml, I configure the server port as 8761 and set register-with-eureka and fetch-registry to false because it is a standalone Eureka Server.
+4. Finally, I run the application and access the Eureka Dashboard at http://localhost:8761.
+
+Now, other microservices can register themselves with this Eureka Server and discover each other using their service names.
+
+---
+
+#### 18. What happens at startup, and what are heartbeats, eviction and the local cache in Eureka?
+
+When a microservice starts, it registers itself with the Eureka Server by sending its service name, IP address, and port number.
+
+There are four important concepts in Eureka:
+
+1. Heartbeats: Eureka clients periodically send heartbeat signals to the server, usually every 30 seconds, to inform it that they are still running.
+2. Eviction: If a service stops sending heartbeats, Eureka can remove that instance from the registry after the lease expiration period, which is normally around 90 seconds. However, Eureka's self-preservation mode can temporarily prevent eviction during network problems.
+3. Local Cache: Eureka clients maintain a local cache of available service instances. This helps them discover and call other services without requesting the registry every time. The cache is periodically refreshed.
+
+---
+
+#### 19. How does a Feign client resolve a service name into an actual host:port?
+
+When we use Feign with Eureka, we provide the service name instead of the actual URL.
+<br>
+For example, we use @FeignClient(name = "payment-service").
+<br>
+The process works like this:
+
+1. First, Feign receives a request to call the Payment Service.
+2. Spring Cloud LoadBalancer uses service discovery to get the available instances of the Payment Service.
+3. Eureka provides the registered instances, including their IP addresses and port numbers.
+4. LoadBalancer selects one instance from the available instances.
+5. Finally, Feign sends the HTTP request to the selected instance's actual host and port.
+
+---
+
+#### 20. How does load balancing work?
+
+Load balancing is the process of distributing incoming requests across multiple instances of a service.
+<br>
+For example, suppose we have three instances of Payment Service running. Instead of sending all requests to one instance, a Load Balancer distributes requests among all three instances.
+
+---
+
+#### 21. What is self-preservation mode in Eureka?
+
+Self-Preservation Mode is a safety mechanism in Netflix Eureka that prevents healthy service instances from being removed from the registry during network problems.
+
+---
+
+#### 22. What happens if the Eureka Server goes down?
+
+If the Eureka Server goes down, already running microservices do not immediately stop working.
+<br>
+Eureka Clients maintain a local cache of available service instances. So, they may continue communicating with other services using the cached information, as long as those instances are still reachable.
+<br>
+However, new service registrations and fetching fresh registry information may fail.

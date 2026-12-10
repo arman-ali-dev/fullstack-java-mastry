@@ -17,6 +17,6 @@
 17. How do you set up a Eureka Server?
 18. What happens at startup, and what are heartbeats, eviction and the local cache in Eureka?
 19. How does a Feign client resolve a service name into an actual host:port?
-20. how does load balancing work?
+20. How does load balancing work?
 21. What is self-preservation mode in Eureka?
 22. What happens if the Eureka Server goes down?
