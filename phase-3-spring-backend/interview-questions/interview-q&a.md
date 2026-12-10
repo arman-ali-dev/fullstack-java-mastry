@@ -706,10 +706,6 @@ Meta-annotations are annotations that are applied to other annotations. For exam
 
 A marker annotation is an annotation that does not contain any members or attributes. It is used to provide a signal or metadata to the compiler or framework. For example, @Override and @Deprecated are marker annotations.
 
-<br>
-
-A normal annotation can contain attributes to provide additional information
-
 ---
 
 #### 82. What is JDBC? What is the difference between the JDBC API and a JDBC driver?
