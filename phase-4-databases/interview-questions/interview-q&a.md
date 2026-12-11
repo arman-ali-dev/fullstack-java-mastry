@@ -1,0 +1,138 @@
+#### 1. What is a database and a DBMS? Why do we use a database instead of plain files?
+
+A database is an organized collection of data that allows us to store, retrieve, and manage information.
+<br>
+A DBMS stands for Database Management System. It is software used to create, manage, and access databases. Examples of DBMS are MySQL, PostgreSQL, Oracle, and SQL Server.
+<br>
+We use databases instead of plain files because databases provide several advantages such as security, better data management, efficient searching and backup & recovery.
+
+---
+
+#### 2. RDBMS vs NoSQL: what is the difference, and when do you choose which?
+
+RDBMS and NoSQL both are dbms but they store and manage data in different way.
+<br>
+RDBMS stands for Relational Database Management System. It stores data in tables with rows and columns and uses relationships like primary keys and foreign keys. Examples are MySQL, PostgreSQL, and Oracle.
+
+<br>
+
+NoSQL databases are non-relational databases. They store data in different formats, such as documents, key-value pairs, and wide-column structures. Examples are MongoDB, Redis, and Cassandra.
+
+<br>
+
+The main differences are:
+
+1. RDBMS generally uses a predefined schema, whereas NoSQL often provides a flexible schema.
+2. RDBMS supports relationships using foreign keys and joins, whereas NoSQL commonly uses embedded documents or references.
+3. RDBMS is a good choice when complex transactions are important.
+4. NoSQL is useful when we need flexible data.
+
+<br>
+
+I choose RDBMS when relationships and transactions are important. I choose NoSQL for flexible data.
+
+---
+
+#### 3. Explain the differences between SQL and MySQL?
+
+SQL stands for Structured Query Language. It is a language used to communicate with relational databases. We use SQL commands like SELECT, INSERT, UPDATE, and DELETE to manage data.
+<br>
+MySQL is a Relational Database Management System. It is software used to store, manage, and retrieve data in tables. We use SQL to interact with MySQL.
+
+---
+
+#### 4. What are a table, a row and a column?
+
+A table is a structure in a relational database that stores data in rows and columns.
+<br>
+A row represents a single record in a table. For example, one user's complete information is stored in one row.
+<br>
+A column represents a particular field or attribute of the data. For example, id, name, and email are columns in a users table.
+
+---
+
+#### 5. What is storage engine? What are the different storage engines available in MySQL?
+
+A storage engine is a component of MySQL that determines how data is stored, retrieved, and managed in database tables. MySQL provides different storage engines, such as: InnoDB, MyISAM, MEMORY, CSV and ARCHIVE.
+
+---
+
+#### 6. What is a schema?
+
+A schema is the logical structure or blueprint of a database. It defines how data is organized, including tables, columns, data types, primary keys, foreign keys, and relationships between tables.
+
+---
+
+#### 7. What are the SQL categories?
+
+SQL commands are divided into five main categories:
+
+1. DDL (Data Definition Language): Used to define or modify database structures.
+2. DML (Data Manipulation Language): Used to insert, update, and delete data.
+3. DQL (Data Query Language): Used to retrieve data from the database.
+4. DCL (Data Control Language): Used to manage database permissions.
+5. TCL (Transaction Control Language): Used to manage transactions.
+
+---
+
+#### 8. DELETE vs TRUNCATE vs DROP: what is the difference?
+
+1. DELETE: Removes specific rows or all rows from a table. We can use the WHERE clause to delete specific records. It is a DML command.
+2. TRUNCATE: Removes all rows from a table but keeps the table structure. We cannot use the WHERE clause with it. It is a DDL command.
+3. DROP: Removes the complete table, including its data and structure. It is also a DDL command.
+
+---
+
+#### 9. What are the different data types available in MySQL?
+
+MySQL provides different data types to define what kind of data a column can store.
+<br>
+The main categories are:
+
+1. **Numeric Types:** Used to store numbers. Examples: INT, BIGINT, FLOAT, DOUBLE, and DECIMAL.
+2. **String Types:** Used to store text and characters. Examples: CHAR, VARCHAR, and TEXT.
+3. **Date and Time Types:** Used to store date and time values. Examples: DATE, TIME, DATETIME, TIMESTAMP, and YEAR.
+4. **Boolean Type:** Used to represent true or false values. In MySQL, BOOLEAN is an alias for TINYINT(1).
+5. **Other Types:** MySQL also provides JSON, BLOB, ENUM, and SET.
+
+---
+
+#### 10. CHAR vs VARCHAR: what is the difference?
+
+CHAR is a fixed-length data type. It reserves a fixed amount of space for the defined length and uses padding spaces for shorter values.
+<br>
+VARCHAR is a variable-length data type. It stores values according to their actual length.
+
+---
+
+#### 11. DATETIME vs TIMESTAMP: what is the difference?
+
+Both DATETIME and TIMESTAMP are used to store date and time in MySQL.
+<br>
+The main difference is that DATETIME stores the date and time as it is, while TIMESTAMP converts the value according to the timezone.
+
+---
+
+#### 12. What is NULL? How is it different from 0 and an empty string, and how do you check for it?
+
+NULL represents a missing or unknown value in a database.
+<br>
+It is different from zero and an empty string. Zero is an actual numeric value, an empty string means blank text, and NULL means the value is missing or unknown.
+<br>
+In SQL, we use IS NULL to check for NULL values and IS NOT NULL to check for non-NULL values.
+
+---
+
+#### 13. How do aggregate functions behave with NULL?
+
+In MySQL, most aggregate functions ignore NULL values and perform calculations only on non-NULL values.
+<br>
+For example, SUM, AVG, MIN, and MAX ignore NULL values.
+
+---
+
+#### 14. Explain the main difference between FLOAT and DOUBLE?
+
+FLOAT and DOUBLE are both used to store decimal numbers in MySQL. The main difference is precision and storage size.
+<br>
+FLOAT uses 4 bytes and provides around 7 digits of precision. DOUBLE uses 8 bytes and provides around 15 to 16 digits of precision.
