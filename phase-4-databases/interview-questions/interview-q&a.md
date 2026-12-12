@@ -136,3 +136,86 @@ For example, SUM, AVG, MIN, and MAX ignore NULL values.
 FLOAT and DOUBLE are both used to store decimal numbers in MySQL. The main difference is precision and storage size.
 <br>
 FLOAT uses 4 bytes and provides around 7 digits of precision. DOUBLE uses 8 bytes and provides around 15 to 16 digits of precision.
+
+---
+
+#### 15. What is a primary key?
+
+A primary key is a column or combination of columns that uniquely identifies each record in a table. It has two main properties: it cannot contain duplicate values and it cannot contain NULL values.
+
+---
+
+#### 16. What is a composite key?
+
+A composite key is a key that consists of two or more columns used together to uniquely identify a record in a table.
+<br>
+We use it when a single column cannot uniquely identify a record.
+<br>
+For example, in a student_courses table, student_id and course_id together can uniquely identify each enrollment.
+
+---
+
+#### 17. What is a foreign key?
+
+A foreign key is a column that creates a relationship between two tables. It usually references the primary key of another table.
+
+---
+
+#### 18. What is unique key?
+
+A unique key is a constraint that prevents duplicate values in a column.
+
+---
+
+#### 19. What are candidate, alternate and surrogate keys?
+
+Candidate Key: A candidate key is a column or combination of columns that can uniquely identify each record in a table.
+<br>
+Alternate Key: When we select one candidate key as the primary key, the remaining candidate keys are called alternate keys.
+<br>
+Surrogate Key: A surrogate key is an artificially generated key used to uniquely identify records, such as an auto-increment ID.
+
+---
+
+#### 20. Surrogate key vs natural key: What is difference?
+
+A natural key is a key that comes from real-world data and naturally identifies a record, such as an email address or passport number.
+<br>
+A surrogate key is an artificially generated ID used to identify a record, such as an auto-increment ID.
+
+---
+
+#### 21. What constraints are available in MySQL?
+
+Constraints are rules applied to table columns to maintain data accuracy and integrity. The commonly used constraints in MySQL are:
+
+1. NOT NULL: Prevents NULL values.
+2. UNIQUE: Prevents duplicate values.
+3. PRIMARY KEY: Uniquely identifies each record.
+4. FOREIGN KEY: Creates relationships between tables.
+5. CHECK: Ensures that values satisfy a specific condition.
+6. DEFAULT: Assigns a default value when no value is provided.
+
+---
+
+#### 22. What are the cascading rules? and when do you use each.
+
+Cascading rules define what happens to child records when a parent record is updated or deleted.
+
+1. CASCADE: Automatically deletes or updates related child records.
+2. SET NULL: Sets the foreign key in child records to NULL.
+3. RESTRICT: Prevents deleting or updating a parent record if related child records exist.
+4. NO ACTION: In MySQL InnoDB, it works like RESTRICT.
+
+For example, I use CASCADE when child records depend completely on the parent, SET NULL when I want to keep child records, and RESTRICT when I want to protect important related data.
+
+---
+
+#### 23.
+
+A relationship in SQL defines how two tables are connected using keys. There are four main types of relationships:
+
+1. One-to-One: One record in a table is related to one record in another table. The foreign key is usually placed in the dependent table, with a UNIQUE constraint.
+2. One-to-Many: One record in a table can be related to multiple records in another table. The foreign key is placed on the many side, also called the child table.
+3. Many-to-One: Many records in a table can be related to only one record in another table. The foreign key is placed on the many side, also called the child table.
+4. Many-to-Many: Multiple records in one table can be related to multiple records in another table. We create a separate junction table containing foreign keys from both tables.
