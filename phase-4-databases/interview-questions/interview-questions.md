@@ -21,3 +21,12 @@
 21. What constraints are available in MySQL?
 22. What are the cascading rules? and when do you use each.
 23. What is relationship in SQL? Where does the foreign key go in each case?
+24. What is CRUD, and what is the difference between INSERT, UPDATE and DELETE?
+25. How does NOW() differ from CURRENT_DATE()?
+
+26. How do ORDER BY, LIMIT and OFFSET work? How do you do pagination? Where do NULL values come in sorting?
+27. What does DISTINCT do? What is the difference between COUNT(\*), COUNT(column) and COUNT(DISTINCT column)?
+28. What does GROUP BY do? What is the rule for columns in the SELECT list when you use it?
+29. WHERE vs HAVING: what is the difference? Can you use an aggregate function in WHERE?
+30. What is the logical order of SQL execution? Why can't you use a column alias in WHERE, but can in ORDER BY?
+31. How does CASE work? What is the difference between IFNULL, COALESCE and NULLIF?

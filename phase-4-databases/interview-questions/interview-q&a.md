@@ -211,7 +211,7 @@ For example, I use CASCADE when child records depend completely on the parent, S
 
 ---
 
-#### 23.
+#### 23. What is relationship in SQL? Where does the foreign key go in each case?
 
 A relationship in SQL defines how two tables are connected using keys. There are four main types of relationships:
 
@@ -219,3 +219,20 @@ A relationship in SQL defines how two tables are connected using keys. There are
 2. One-to-Many: One record in a table can be related to multiple records in another table. The foreign key is placed on the many side, also called the child table.
 3. Many-to-One: Many records in a table can be related to only one record in another table. The foreign key is placed on the many side, also called the child table.
 4. Many-to-Many: Multiple records in one table can be related to multiple records in another table. We create a separate junction table containing foreign keys from both tables.
+
+---
+
+#### 24. What is CRUD, and what is the difference between INSERT, UPDATE and DELETE?
+
+CRUD stands for Create, Read, Update, and Delete. These are the four basic operations used to manage data in a database.
+
+1. INSERT is used to add new records.
+2. SELECT is used to retrieve existing records.
+3. UPDATE is used to modify existing records.
+4. DELETE is used to remove records.
+
+---
+
+#### 25. How does NOW() differ from CURRENT_DATE()?
+
+The NOW() function returns the current date and time, including hours, minutes and seconds, whereas CURRENT_DATE() returns only the current date.
