@@ -236,3 +236,78 @@ CRUD stands for Create, Read, Update, and Delete. These are the four basic opera
 #### 25. How does NOW() differ from CURRENT_DATE()?
 
 The NOW() function returns the current date and time, including hours, minutes and seconds, whereas CURRENT_DATE() returns only the current date.
+
+---
+
+#### 26. What is ORDER BY, LIMIT and OFFSET?
+
+ORDER BY is used to sort records in ascending or descending order. LIMIT specifies the maximum number of records to return. OFFSET specifies how many records to skip before returning the result.
+
+---
+
+#### 27. What does DISTINCT do? What is the difference between COUNT(\*), COUNT(column) and COUNT(DISTINCT column)?
+
+DISTINCT is used to remove duplicate values from the query result. It returns only unique values.
+
+There are three common ways to use COUNT:
+
+1. COUNT(\*) counts all rows, including rows containing NULL values.
+2. COUNT(column) counts only non-NULL values in that column.
+3. COUNT(DISTINCT column) counts only unique, non-NULL values in that column.
+
+---
+
+#### 28. What does GROUP BY do?
+
+GROUP BY is used to group rows that have the same values in one or more columns. It is commonly used with aggregate functions like COUNT, SUM, AVG, MIN, and MAX
+
+---
+
+#### 29. WHERE vs HAVING: what is the difference? Can you use an aggregate function in WHERE?
+
+WHERE and HAVING are both used to filter data, but they work at different stages.
+
+- WHERE filters individual rows before grouping.
+- HAVING filters groups after GROUP BY.
+
+We cannot directly use aggregate functions like COUNT(), SUM(), or AVG() in the WHERE clause because aggregation happens after row filtering.
+
+---
+
+#### 30. What is the logical order of SQL execution?
+
+The logical execution order of SQL is different from the order in which we write a query.
+
+The general logical execution order is:
+
+1. FROM – Selects the source table.
+2. JOIN / ON – Joins tables using the join condition.
+3. WHERE – Filters individual rows.
+4. GROUP BY – Groups rows.
+5. HAVING – Filters groups.
+6. SELECT – Selects the required columns and expressions.
+7. DISTINCT – Removes duplicate rows.
+8. ORDER BY – Sorts the result.
+9. LIMIT / OFFSET – Limits the result and skips rows.
+
+---
+
+#### 31. Why can't you use a column alias in WHERE, but can in ORDER BY?
+
+We cannot generally use a column alias in WHERE because WHERE is logically executed before SELECT. so it is not available when WHERE is executed. ORDER BY is executed after SELECT, so the alias is available there.
+
+---
+
+#### 32. How does CASE work?
+
+CASE is used to apply conditional logic in SQL. It works like if-else statements in Java.
+
+---
+
+#### 33. What is the difference between IFNULL, COALESCE and NULLIF?
+
+IFNULL, COALESCE, and NULLIF are SQL functions used to handle NULL values, but they work differently.
+
+1. IFNULL(): It takes two arguments. If the first value is NULL, it returns the second value. Otherwise, it returns the first value.
+2. COALESCE(): It takes multiple arguments and returns the first non-NULL value.
+3. NULLIF(): It compares two values. If both values are equal, it returns NULL. Otherwise, it returns the first value.
