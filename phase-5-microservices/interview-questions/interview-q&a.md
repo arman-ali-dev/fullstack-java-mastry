@@ -239,3 +239,79 @@ If the Eureka Server goes down, already running microservices do not immediately
 Eureka Clients maintain a local cache of available service instances. So, they may continue communicating with other services using the cached information, as long as those instances are still reachable.
 <br>
 However, new service registrations and fetching fresh registry information may fail.
+
+---
+
+#### 23. What is resilience and fault tolerance?
+
+Resilience means the ability of a system to handle failures, recover from them, and continue providing its services.
+<br>
+For example, if a Payment Service is temporarily unavailable, we can use retry, circuit breaker, or fallback mechanisms to handle the failure.
+<br>
+Fault Tolerance means the ability of a system to continue working even when one or more components fail.
+<br>
+For example, if one server instance fails, other available instances can continue handling user requests.
+<br>
+The main difference is that resilience focuses on handling and recovering from failures, while fault tolerance focuses on keeping the system running even when failures happen.
+
+---
+
+#### 24. What is a cascading failure?
+
+A cascading failure occurs when the failure of one service causes other dependent services to fail as well.
+<br>
+For example, in a microservices application, if the Inventory Service becomes slow, the Payment Service may keep waiting for its response. This can consume resources and make the Payment Service slow. As a result, the Order Service may also become unavailable.
+<br>
+This chain reaction is called a cascading failure.
+<br>
+We can prevent cascading failures using techniques like Circuit Breaker, Timeout, Bulkhead, Retry, and Fallback.
+<br>
+In Spring Boot, we can use Resilience4j to implement these patterns.
+
+---
+
+#### 25. Why is a slow service more dangerous than a service that is down?
+
+A slow service can be more dangerous than a completely down service because it keeps consuming system resources while processing requests.
+<br>
+For example, if the Payment Service is down, it may return an error immediately. The Order Service can handle that failure quickly.
+<br>
+But if the Payment Service is very slow, the Order Service keeps waiting for its response. Many waiting requests can consume threads and connections.
+<br>
+Eventually, the Order Service may also become slow or unavailable. This can cause a cascading failure.
+<br>
+We can prevent this using timeouts, circuit breakers, and bulkheads.
+
+---
+
+#### 26. What is a timeout, and how does TimeLimiter in Resilience4j work? Why must the method return CompletableFuture?
+
+A timeout is the maximum time we allow an operation to complete. If the operation takes longer than that time, we consider it a timeout. If the operation takes longer than that time, we consider it a timeout.
+<br>
+In Resilience4j, TimeLimiter is used to limit the execution time of asynchronous operations.
+<br>
+In Spring Boot, we generally use CompletableFuture with the @TimeLimiter annotation.
+<br>
+We use CompletableFuture because it represents an asynchronous operation whose result will be available later. TimeLimiter monitors this future and triggers a timeout if it does not complete within the configured duration.
+
+---
+
+#### 27. HTTP client timeout vs TimeLimiter: what is the difference?
+
+HTTP Client Timeout and TimeLimiter both handle timeouts, but they work at different levels.
+<br>
+HTTP Client Timeout controls how long an HTTP client waits to establish a connection or receive a response from another service.
+<br>
+TimeLimiter is a Resilience4j component that limits how long an asynchronous operation can take to complete.
+
+---
+
+#### 28. What is the Retry pattern? When should you retry and when not?
+
+The Retry Pattern is a resilience technique in which a failed operation is executed again, hoping that a temporary problem will be resolved.
+<br>
+We should retry temporary failures like network issues, timeouts, and service unavailable errors.
+<br>
+We should not retry permanent failures like bad requests, authentication errors, authorization errors, or business validation errors.
+<br>
+In Spring Boot, we can implement the Retry Pattern using Resilience4j's @Retry annotation.
