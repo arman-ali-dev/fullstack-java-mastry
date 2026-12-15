@@ -315,3 +315,44 @@ We should retry temporary failures like network issues, timeouts, and service un
 We should not retry permanent failures like bad requests, authentication errors, authorization errors, or business validation errors.
 <br>
 In Spring Boot, we can implement the Retry Pattern using Resilience4j's @Retry annotation.
+
+---
+
+#### 29. What is a Circuit Breaker? Explain the CLOSED, OPEN and HALF-OPEN states.
+
+A Circuit Breaker is a resilience pattern used in microservices to prevent repeated calls to a failing service. A Circuit Breaker has three states:
+
+1. CLOSED State: This is the normal state. Requests are allowed. and the Circuit Breaker monitors successful and failed calls. If the failure rate crosses the configured threshold, it moves to the OPEN state.
+2. In this state, requests are not sent to the failing service. Calls are rejected immediately. After a configured waiting time, the Circuit Breaker moves to the HALF-OPEN state.
+3. HALF-OPEN State: In this state, a limited number of test requests are allowed.
+
+In Spring Boot, we can implement the Circuit Breaker pattern using Resilience4j with the @CircuitBreaker annotation.
+
+---
+
+#### 30. What is the Bulkhead pattern?
+
+The Bulkhead Pattern is a resilience pattern used to isolate resources so that the failure of one component does not affect other components.
+<br>
+For example, in a microservices application, we can use separate resource pools for Payment Service and Inventory Service.
+<br>
+If Payment Service becomes slow and consumes all its allocated resources, Inventory Service can still handle requests using its own resources.
+
+---
+
+#### 31. Semaphore bulkhead vs thread pool bulkhead: what is the difference?
+
+In Resilience4j, we have two main types of Bulkhead:
+
+1. Semaphore Bulkhead: Limits the maximum number of concurrent calls without creating a separate thread pool.
+2. Thread Pool Bulkhead: Uses a separate thread pool and queue to isolate operations.
+
+---
+
+#### 32. What is a Rate Limiter?
+
+A Rate Limiter is a resilience pattern that controls how many requests a user or client can make within a specific time period.
+<br>
+For example, we can allow a user to make only 100 requests per minute. If the user exceeds this limit, the server rejects additional requests, usually with a 429 Too Many Requests response.
+
+---

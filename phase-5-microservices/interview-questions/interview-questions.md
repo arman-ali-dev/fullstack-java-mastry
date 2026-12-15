@@ -27,15 +27,11 @@
 26. What is a timeout, and how does TimeLimiter in Resilience4j work? Why must the method return CompletableFuture?
 27. HTTP client timeout vs TimeLimiter: what is the difference?
 28. What is the Retry pattern? When should you retry and when not?
+29. What is a Circuit Breaker? Explain the CLOSED, OPEN and HALF-OPEN states.
+30. What is the Bulkhead pattern?
+31. Semaphore bulkhead vs thread pool bulkhead: what is the difference?
+32. What is a Rate Limiter?
 
-29. What are backoff, exponential backoff and jitter, and what is a retry storm? Why is retrying a POST request risky?
-30. What is a Circuit Breaker? Explain the CLOSED, OPEN and HALF-OPEN states.
-31. What do sliding-window-size, minimum-number-of-calls, failure-rate-threshold and wait-duration-in-open-state mean?
-32. What is the Bulkhead pattern, and why is it called that?
-33. Semaphore bulkhead vs thread pool bulkhead: what is the difference?
-34. What is a Rate Limiter? What do limit-for-period, limit-refresh-period and timeout-duration mean?
-35. Rate Limiter vs Bulkhead: what is the difference? What exception is thrown, and which HTTP status do you return?
-
-36. What is a fallback, and how do you write one in Resilience4j?
-37. In what order are Resilience4j annotations applied when you combine them?
-38. How does Resilience4j work internally, and what are its limitations? How do you monitor it?
+33. What is a fallback?
+34. In what order are Resilience4j annotations applied when you combine them?
+35. How does Resilience4j work internally, and what are its limitations? How do you monitor it?
