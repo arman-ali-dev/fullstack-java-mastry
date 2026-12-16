@@ -311,3 +311,67 @@ IFNULL, COALESCE, and NULLIF are SQL functions used to handle NULL values, but t
 1. IFNULL(): It takes two arguments. If the first value is NULL, it returns the second value. Otherwise, it returns the first value.
 2. COALESCE(): It takes multiple arguments and returns the first non-NULL value.
 3. NULLIF(): It compares two values. If both values are equal, it returns NULL. Otherwise, it returns the first value.
+
+---
+
+#### 34. What is a JOIN, and why do we need it?
+
+A JOIN is used to combine data from two or more tables based on a related column. We need JOIN because data is usually stored in multiple related tables in a database. and we need to combine them into a single result table.
+
+---
+
+#### 35. What is the difference between INNER JOIN, LEFT JOIN and RIGHT JOIN?
+
+The main difference between INNER JOIN, LEFT JOIN, and RIGHT JOIN is how they handle unmatched rows.
+
+1. INNER JOIN returns only matching rows from both tables.
+2. LEFT JOIN returns all rows from the left table and matching rows from the right table. If there is no match, it returns NULL for right table columns.
+3. RIGHT JOIN returns all rows from the right table and matching rows from the left table. If there is no match, it returns NULL for left table columns.
+
+We use INNER JOIN when we need only matching records, and LEFT or RIGHT JOIN when we also need unmatched records from one table.
+
+---
+
+#### 36. Does MySQL support FULL OUTER JOIN?
+
+No, MySQL does not directly support FULL OUTER JOIN. However, we can achieve the same result using LEFT JOIN and RIGHT JOIN with UNION.
+<br>
+LEFT JOIN returns all rows from the left table, and RIGHT JOIN returns all rows from the right table. UNION combines both results and removes duplicate rows.
+<br>
+This gives us the result of a FULL OUTER JOIN.
+
+---
+
+#### 37. What is a CROSS JOIN? and when do you use it?
+
+A CROSS JOIN combines every row of the first table with every row of the second table. We use CROSS JOIN when we need all possible combinations, such as generating different product color and size combinations. Unlike other joins, CROSS JOIN does not require a matching condition.
+
+---
+
+#### 38. What is a SELF JOIN?
+
+A SELF JOIN is a join in which a table is joined with itself. We use it when we need to find relationships between rows of the same table.
+
+---
+
+#### 39. How do you join more than two tables?
+
+We can join more than two tables by using multiple JOIN statements in a single SQL query.
+
+---
+
+#### 40. What is the difference between UNION and UNION ALL?
+
+UNION and UNION ALL are used to combine the results of multiple SELECT queries. The main difference is that UNION removes duplicate rows, while UNION ALL keeps duplicate rows. UNION ALL is generally faster because it does not need to remove duplicates.
+
+---
+
+#### 41. What are INTERSECT and EXCEPT?
+
+INTERSECT and EXCEPT are SQL set operators. INTERSECT returns only the rows that are common in both both. EXCEPT returns rows from the first table that are not present in the second table.
+
+---
+
+#### 42. What is Join Fetch?
+
+JOIN FETCH is a JPQL feature used to fetch an entity along with its associated entities in a single query.

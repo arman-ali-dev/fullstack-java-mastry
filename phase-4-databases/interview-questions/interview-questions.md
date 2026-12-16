@@ -31,3 +31,12 @@
 31. Why can't you use a column alias in WHERE, but can in ORDER BY?
 32. How does CASE work?
 33. What is the difference between IFNULL, COALESCE and NULLIF?
+34. What is a JOIN, and why do we need it?
+35. What is the difference between INNER JOIN, LEFT JOIN and RIGHT JOIN?
+36. Does MySQL support FULL OUTER JOIN?
+37. What is a CROSS JOIN? and when do you use it?
+38. What is a SELF JOIN?
+39. How do you join more than two tables?
+40. What is the difference between UNION and UNION ALL?
+41. What are INTERSECT and EXCEPT?
+42. What is Join Fetch?
