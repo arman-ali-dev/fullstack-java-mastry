@@ -1341,3 +1341,196 @@ SimpleMailMessage is used for basic plain-text emails, such as OTPs and simple n
 MimeMessage is used for advanced emails. It supports HTML content, attachments, and embedded images.
 <br>
 I use SimpleMailMessage when I need to send a basic text email, and MimeMessage when I need a rich HTML email or attachments.
+
+---
+
+#### 153. What is Spring Framework
+
+Spring Framework is a Java framework used to develop enterprise and web applications.
+<br>
+It makes Java development easier by providing features like Inversion of Control, Dependency Injection, Spring MVC, AOP, and transaction management.
+<br>
+Its main feature is Dependency Injection, which helps manage objects and their dependencies automatically.
+<br>
+It also makes applications loosely coupled, maintainable, and easy to test.
+
+---
+
+#### 154. What are the key-features of Spring framework
+
+The key features of the Spring Framework are: IoC, Dependency Injection, Spring MVC, AOP, Transaction Management, Testability.
+
+---
+
+#### 155. Explain the Types of IoC Container
+
+Spring provides two main types of IoC containers: BeanFactory and ApplicationContext.
+<br>
+
+1. BeanFactory: BeanFactory is the basic IoC container in Spring. It creates beans, manages their lifecycle, and provides dependency injection. It generally creates beans lazily when they are requested.
+2. ApplicationContext: ApplicationContext is an advanced container built on top of BeanFactory. It provides all BeanFactory features along with additional features like event handling, internationalization, and automatic AOP support.
+
+<br>
+The main difference is that ApplicationContext provides more features and is commonly used in modern Spring applications.
+
+---
+
+#### 156. Why IoC is called Inversion of Control?
+
+IoC is called Inversion of Control because the control of object creation and dependency management is transferred from application code to the Spring Container.
+
+---
+
+#### 157. Explain Spring Application Configuration.
+
+Spring Application Configuration means providing instructions to the Spring Container about how to create, configure, and manage beans.
+<br>
+Spring supports three main types of configuration:
+
+1. XML-based Configuration: We define beans inside an XML file.
+2. Annotation-based Configuration: We use annotations like @Component, @Service, and @Autowired to configure beans and their dependencies.
+3. Java-based Configuration: We use @Configuration and @Bean annotations to define beans using Java classes.
+
+---
+
+#### 158. How is a Spring Bean Created?
+
+A Spring Bean is created and managed by the Spring IoC Container.
+<br>
+
+1. First, we define a bean using annotations like @Component or using @Bean.
+2. Spring identifies the bean through component scanning or configuration.
+3. Spring creates the bean object.
+4. It injects the required dependencies.
+5. It performs initialization using methods like @PostConstruct.
+6. Finally, the bean becomes ready to use.
+
+---
+
+#### 159. Difference between Java Object and Spring Bean?
+
+A Java object is an instance of a class that we can create manually using the new keyword.
+<br>
+A Spring Bean is also a Java object, but it is created and managed by the Spring IoC Container.
+
+---
+
+#### 160. Explain the Difference between Spring and Spring Boot
+
+Spring is a Java framework that provides features like Dependency Injection, Spring MVC, AOP, and transaction management.
+<br>
+Spring Boot is built on top of the Spring Framework. It simplifies application development by providing auto-configuration, starter dependencies, and embedded servers.
+
+---
+
+#### 161. What problems does Spring Boot solve?
+
+Spring Boot solves several problems that developers face while working with the Spring Framework.
+<br>
+
+1. It reduces manual configuration through auto-configuration.
+2. It simplifies dependency management using starter dependencies.
+3. It provides embedded servers like Tomcat, so we don't need to configure an external server separately.
+4. It provides production-ready features through Spring Boot Actuator, such as health checks and metrics.
+
+---
+
+#### 162. What is Spring Boot Starter Parent?
+
+Spring Boot Starter Parent is a special Maven parent POM provided by Spring Boot.
+<br>
+It provides default configurations, dependency management, and Maven plugin configurations.
+<br>
+It helps us avoid specifying dependency versions manually because it manages compatible versions for us.
+<br>
+We can use it in our pom.xml through the parent tag.
+
+---
+
+#### 163. What are Stereotype Annotations in Spring?
+
+Stereotype annotations in Spring are used to identify the role of a class and register it as a Spring Bean. The main stereotype annotations are: @Component, @Service, @Repository, @Controller, @RestController.
+
+---
+
+#### 164. What is Spring Boot Actuator?
+
+Spring Boot Actuator is a Spring Boot module used to monitor and manage applications. It provides production-ready endpoints that help us check application health, view application information, monitor metrics, and inspect Spring beans.
+<br>
+We can add the Actuator dependency to our project and configure which endpoints should be exposed.
+
+---
+
+#### 165. How Spring JDBC it differ from plain JDBC?
+
+Plain JDBC is a standard Java API used to interact with databases, but it requires us to write a lot of boilerplate code.
+<br>
+We need to manually manage connections, statements, result sets, resource cleanup, and exception handling.
+<br>
+Spring JDBC simplifies these operations using JdbcTemplate.
+
+---
+
+#### 166. What is the role of a JDBC Driver?
+
+A JDBC Driver is a software component that enables communication between a Java application and a database.
+<br>
+When a Java application sends a SQL query through JDBC, the driver communicates with the database, executes the request, and returns the result.
+<br>
+For example, MySQL Connector/J is a JDBC driver used to connect Java applications with MySQL databases.
+
+---
+
+#### 167. What is DriverManager in JDBC?
+
+DriverManager is a class provided by the JDBC API in the java.sql package.
+<br>
+Its main responsibility is to manage JDBC drivers and establish connections between Java applications and databases.
+
+---
+
+#### 168. What is a ResultSet in JDBC?
+
+ResultSet is an interface in JDBC used to store and retrieve the results returned by a SQL query.
+<br>
+When we execute a SELECT query using JDBC, it returns a ResultSet object.
+
+---
+
+#### 169. What are the main JDBC components?
+
+The main components of JDBC are: JDBC API, JDBC Driver, DriverManager, Connection, Statement and ResultSet.
+
+---
+
+#### 170. What is Connection in JDBC?
+
+Connection is an interface in JDBC that represents an active connection between a Java application and a database.
+
+---
+
+#### 171. What is Statement in JDBC?
+
+Statement is an interface used to execute SQL queries.
+
+---
+
+#### 173. What is batch processing in JDBC?
+
+Batch processing in JDBC is a technique used to execute multiple SQL statements together instead of executing them one by one.
+<br>
+JDBC provides methods like addBatch() to add SQL statements and executeBatch() to execute them together.
+<br>
+It is commonly used when inserting, updating, or deleting a large amount of data.
+
+---
+
+#### 174. What is the difference between DriverManager and DataSource?
+
+DriverManager and DataSource are two ways to obtain database connections in JDBC.
+<br>
+DriverManager is a built-in JDBC class that establishes connections using the getConnection() method.
+<br>
+DataSource is a JDBC interface that provides an alternative way to obtain database connections. It can support features like connection pooling and external configuration.
+<br>
+DriverManager is commonly used in simple applications, whereas DataSource is preferred in enterprise applications because it can provide better connection management and performance.
