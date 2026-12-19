@@ -151,8 +151,8 @@
 151.  How did you send emails in Spring Boot?
 152.  What is the difference between SimpleMailMessage and MimeMessage? When do you use MimeMessageHelper?
 153.  What is Spring Framework
-154.  What are the key-features of Spring framework
-155.  Explain the Types of IoC Container
+154.  What are the key-features of Spring framework?
+155.  Explain the Types of IoC Container.
 156.  Why IoC is called Inversion of Control?
 157.  Explain Spring Application Configuration.
 158.  How is a Spring Bean Created?
@@ -174,50 +174,49 @@
 174.  CrudRepository vs. JpaRepository
 175.  save() vs. saveAndFlush()
 176.  What is MVC?
-177.  Difference between Spring Boot and Spring MVC
+177.  Difference between Spring Boot and Spring MVC.
 178.  Explain Spring MVC Architecture.
 179.  What are the Key Components of Spring MVC Architecture?
-180.  Explain the Model-View-Controller (MVC) Design Pattern.
-181.  What is WebApplicationContext in Spring MVC?
-182.  Difference between ApplicationContext and WebApplicationContext in Spring MVC
-183.  How to perform Validation in Spring MVC?
-184.  How to perform Exception Handling in Spring MVC?
-185.  Difference between @RequestBody and @ResponseBody Annotation in Spring MVC
-186.  Explain the Multi Action Controller in Spring MVC.
-187.  How to enable CSRF protection in a Spring MVC Application?
+180.  What is WebApplicationContext in Spring MVC?
+181.  Difference between ApplicationContext and WebApplicationContext in Spring MVC.
+182.  How to perform Validation in Spring MVC?
+183.  How to perform Exception Handling in Spring MVC?
+184.  Difference between @RequestBody and @ResponseBody Annotation in Spring MVC.
+185.  Explain the Multi Action Controller in Spring MVC.
+186.  How to enable CSRF protection in a Spring MVC Application?
+187.  How to integrate the Database with the Spring MVC Project?
 188.  How to integrate the Database with the Spring MVC Project?
-189.  How to integrate the Database with the Spring MVC Project?
-190.  What do you mean by Bean Validation in Spring MVC?
-191.  What is the difference between @SpringBootTest and @WebMvcTest?
-192.  What does @DataJpaTest do?
-193.  How do you test REST controllers in Spring Boot?
-194.  How to configure Authentication in Spring Security?
-195.  How to configure Authorization in Spring Security?
-196.  Explain basic authentication in Spring Security.
-197.  How to Enable and Disable CSRF in Spring Security?
-198.  What is a Filter Chain in Spring Security?
-199.  When to Use requestMatchers() in Spring Security?
-200.  How to implement Spring Security in a simple Spring Boot application?
-201.  How to configure Spring Security in Spring MVC application?
-202.  How to Get the Current Logged in User Details in Spring Security?
-203.  What is @EnableWebSecurity Annotation?
-204.  What is OAuth and OAuth2 in Spring Security?
-205.  What is the role of an AuthenticationProvider in Spring Security?
-206.  How to Secure an Endpoint in Spring Security?
-207.  What is method-level security in Spring Security?
-208.  What is the Difference Between Authentication and AuthenticationManager?
-209.  What is the Difference Between hasRole() and hasAnyRole() in Spring Security?
-210.  What is @GeneratedValue in Spring Data JPA?
-211.  What is the use of @Id in JPA?
-212.  What is Repository in Spring Data JPA?
-213.  What is JpaRepository?
-214.  What is the difference between CrudRepository and JpaRepository?
-215.  What is the use of save() method?
-216.  What are derived query methods?
-217.  What is @Query annotation?
-218.  What is the difference between JPQL and SQL?
-219.  What is nativeQuery in Spring Data JPA?
-220.  What is pagination in Spring Data JPA?
-221.  What is sorting in Spring Data JPA?
-222.  What is the difference between save() and saveAndFlush()?
-223.  What is CORS, and how do you configure it in Spring Boot?
+189.  What do you mean by Bean Validation in Spring MVC?
+190.  What is the difference between @SpringBootTest and @WebMvcTest?
+191.  What does @DataJpaTest do?
+192.  How do you test REST controllers in Spring Boot?
+193.  How to configure Authentication in Spring Security?
+194.  How to configure Authorization in Spring Security?
+195.  Explain basic authentication in Spring Security.
+196.  How to Enable and Disable CSRF in Spring Security?
+197.  What is a Filter Chain in Spring Security?
+198.  When to Use requestMatchers() in Spring Security?
+199.  How to implement Spring Security in a simple Spring Boot application?
+200.  How to configure Spring Security in Spring MVC application?
+201.  How to Get the Current Logged in User Details in Spring Security?
+202.  What is @EnableWebSecurity Annotation?
+203.  What is OAuth and OAuth2 in Spring Security?
+204.  What is the role of an AuthenticationProvider in Spring Security?
+205.  How to Secure an Endpoint in Spring Security?
+206.  What is method-level security in Spring Security?
+207.  What is the Difference Between Authentication and AuthenticationManager?
+208.  What is the Difference Between hasRole() and hasAnyRole() in Spring Security?
+209.  What is @GeneratedValue in Spring Data JPA?
+210.  What is the use of @Id in JPA?
+211.  What is Repository in Spring Data JPA?
+212.  What is JpaRepository?
+213.  What is the difference between CrudRepository and JpaRepository?
+214.  What is the use of save() method?
+215.  What are derived query methods?
+216.  What is @Query annotation?
+217.  What is the difference between JPQL and SQL?
+218.  What is nativeQuery in Spring Data JPA?
+219.  What is pagination in Spring Data JPA?
+220.  What is sorting in Spring Data JPA?
+221.  What is the difference between save() and saveAndFlush()?
+222.  What is CORS, and how do you configure it in Spring Boot?

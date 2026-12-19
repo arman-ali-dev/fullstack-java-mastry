@@ -1356,13 +1356,13 @@ It also makes applications loosely coupled, maintainable, and easy to test.
 
 ---
 
-#### 154. What are the key-features of Spring framework
+#### 154. What are the key-features of Spring framework?
 
 The key features of the Spring Framework are: IoC, Dependency Injection, Spring MVC, AOP, Transaction Management, Testability.
 
 ---
 
-#### 155. Explain the Types of IoC Container
+#### 155. Explain the Types of IoC Container.
 
 Spring provides two main types of IoC containers: BeanFactory and ApplicationContext.
 <br>
@@ -1515,7 +1515,7 @@ Statement is an interface used to execute SQL queries.
 
 ---
 
-#### 173. What is batch processing in JDBC?
+#### 172. What is batch processing in JDBC?
 
 Batch processing in JDBC is a technique used to execute multiple SQL statements together instead of executing them one by one.
 <br>
@@ -1525,7 +1525,7 @@ It is commonly used when inserting, updating, or deleting a large amount of data
 
 ---
 
-#### 174. What is the difference between DriverManager and DataSource?
+#### 173. What is the difference between DriverManager and DataSource?
 
 DriverManager and DataSource are two ways to obtain database connections in JDBC.
 <br>
@@ -1534,3 +1534,87 @@ DriverManager is a built-in JDBC class that establishes connections using the ge
 DataSource is a JDBC interface that provides an alternative way to obtain database connections. It can support features like connection pooling and external configuration.
 <br>
 DriverManager is commonly used in simple applications, whereas DataSource is preferred in enterprise applications because it can provide better connection management and performance.
+
+---
+
+#### 174. CrudRepository vs. JpaRepository
+
+CrudRepository and JpaRepository are interfaces provided by Spring Data.
+<br>
+CrudRepository provides basic CRUD operations such as save, findById, findAll, and deleteById.
+<br>
+JpaRepository extends ListCrudRepository and ListPagingAndSortingRepository and provides additional JPA-specific features like flush, batch operations, pagination, and sorting.
+
+---
+
+#### 175. save() vs. saveAndFlush()
+
+Both save() and saveAndFlush() methods are provided by JpaRepository.
+<br>
+The save() method saves an entity, but it does not guarantee that SQL queries will execute immediately. The changes may be flushed later, usually before transaction commit.
+<br>
+On the other hand, saveAndFlush() saves the entity and immediately triggers a flush operation.
+
+---
+
+#### 176. What is MVC?
+
+MVC stands for Model-View-Controller. It is a software architectural pattern that divides an application into three main components.
+
+1. Model represents the application's data and business-related information.
+2. View is responsible for displaying data to the user.
+3. Controller handles incoming user requests and coordinates the application flow.
+
+The main advantage of MVC is separation of concerns. It makes an application easier to maintain, test and manage.
+
+---
+
+#### 177. Difference between Spring Boot and Spring MVC.
+
+Both can work together.
+<br>
+Spring MVC is a web framework used to develop web applications and REST APIs. It follows the Model-View-Controller architecture and handles HTTP requests and responses.
+<br>
+On the other hand, Spring Boot simplifies Spring application development by providing auto-configuration, starter dependencies and embedded servers.
+<br>
+For example, when we add the spring-boot-starter-web dependency to a Spring Boot project, it automatically includes Spring MVC.
+
+---
+
+#### 178. Explain Spring MVC Architecture.
+
+Spring MVC follows the Model-View-Controller architecture to handle HTTP requests and responses.
+<br>
+Its main component is DispatcherServlet, which acts as a Front Controller.
+<br>
+When a client sends a request, DispatcherServlet receives it and asks HandlerMapping to find the appropriate controller.
+<br>
+Then HandlerAdapter invokes the controller method.
+<br>
+The controller calls the service layer, which may interact with the repository to perform database operations.
+<br>
+After processing, the controller returns a ModelAndView containing the model data and view name.
+<br>
+The ViewResolver identifies the actual view, and the View renders the response for the client.
+
+---
+
+#### 179.
+
+The key components of Spring MVC architecture are:
+
+1. DispatcherServlet: It acts as the Front Controller and receives incoming HTTP requests.
+2. HandlerMapping: It identifies the appropriate controller method for a request.
+3. HandlerAdapter: It invokes the selected controller method.
+4. Controller: It handles requests and coordinates application processing.
+5. Model: It holds the data that needs to be displayed.
+6. ViewResolver: It resolves the logical view name into an actual view.
+7. View: It displays the data to the user.
+8. HandlerExceptionResolver: It helps handle exceptions during request processing.
+9. HttpMessageConverter: It converts Java objects into JSON or XML and vice versa.
+
+---
+
+#### 180. What is WebApplicationContext in Spring MVC?
+
+WebApplicationContext is a specialized IoC container in Spring designed for web applications. It extends the ApplicationContext interface and provides additional support for web-specific components. In Spring MVC, it manages beans such as controllers, HandlerMappings, HandlerAdapters and ViewResolvers.
