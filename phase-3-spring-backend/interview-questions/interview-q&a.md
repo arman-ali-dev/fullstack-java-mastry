@@ -1618,3 +1618,199 @@ The key components of Spring MVC architecture are:
 #### 180. What is WebApplicationContext in Spring MVC?
 
 WebApplicationContext is a specialized IoC container in Spring designed for web applications. It extends the ApplicationContext interface and provides additional support for web-specific components. In Spring MVC, it manages beans such as controllers, HandlerMappings, HandlerAdapters and ViewResolvers.
+
+---
+
+#### 181. Difference between ApplicationContext and WebApplicationContext in Spring MVC.
+
+ApplicationContext and WebApplicationContext are both IoC containers in Spring.
+<br>
+ApplicationContext is a general-purpose container used to manage Spring beans in different types of applications.
+<br>
+WebApplicationContext is a specialized extension of ApplicationContext designed for web applications.
+<br>
+In Spring MVC, WebApplicationContext manages web-related beans such as controllers, HandlerMappings and ViewResolvers.
+<br>
+So, the main difference is that ApplicationContext is a general-purpose container, whereas WebApplicationContext is specifically designed for web applications.
+
+---
+
+#### 182. How to perform Validation in Spring MVC?
+
+In Spring MVC, we can perform validation using Jakarta Bean Validation annotations and the @Valid annotation.
+<br>
+First, we add the spring-boot-starter-validation dependency.
+<br>
+Then, we apply annotations like @NotNull, @NotBlank, @Email, @Size and @Min to the fields of a DTO.
+<br>
+In the controller, we use @Valid before the request object. Spring automatically validates the incoming data.
+<br>
+If validation fails, Spring throws MethodArgumentNotValidException.
+
+---
+
+#### 183. Difference between @RequestBody and @ResponseBody Annotation in Spring MVC.
+
+@RequestBody converts the incoming HTTP request body, usually JSON, into a Java object.
+<br>
+@ResponseBody converts the Java object returned by a controller method into the HTTP response body, usually JSON.
+<br>
+Both annotations use HttpMessageConverters for data conversion.
+
+---
+
+#### 184. How to enable CSRF protection in a Spring MVC Application?
+
+We can enable CSRF protection in a Spring MVC application using Spring Security.
+<br>
+Spring Security provides built-in CSRF protection, which is enabled by default.
+<br>
+We can configure it using the csrf() method in the SecurityFilterChain.
+
+---
+
+#### 185. How to integrate the Database with the Spring MVC Project?
+
+First, we add the database driver and Spring Data JPA dependencies.
+<br>
+Second, we configure the database URL, username, and password in the application properties file.
+
+---
+
+#### 186. What do you mean by Bean Validation in Spring MVC?
+
+Bean Validation in Spring MVC is a mechanism used to validate Java objects based on predefined rules.
+<br>
+It helps us ensure that the incoming data is valid before processing it.
+
+---
+
+#### 187. What is the difference between @SpringBootTest and @WebMvcTest?
+
+@SpringBootTest loads the full Spring application context. It is mainly used for integration testing, where we want to test multiple layers of the application together.
+<br>
+On the other hand, @WebMvcTest loads only the Spring MVC-related components, mainly controllers. It is used for testing controller endpoints without loading the entire application.
+
+---
+
+#### 188. What does @DataJpaTest do?
+
+@DataJpaTest is a Spring Boot testing annotation used to test the JPA repository layer.
+<br>
+It loads only the JPA-related components instead of the full application context.
+
+---
+
+#### 189. How do you test REST controllers in Spring Boot?
+
+We can test REST controllers in Spring Boot using @WebMvcTest and MockMvc.
+<br>
+First, we use @WebMvcTest to load the MVC-related components, mainly the controller we want to test.
+<br>
+Then, we inject MockMvc to simulate HTTP requests without starting an actual server.
+<br>
+We mock service dependencies using @MockitoBean so that we can test the controller independently.
+
+---
+
+#### 190. How to configure Authentication in Spring Security?
+
+We can configure authentication in Spring Security using SecurityFilterChain, UserDetailsService, and PasswordEncoder.
+<br>
+First, we configure SecurityFilterChain to define which endpoints are publicly accessible and which require authentication.
+<br>
+Second, we implement UserDetailsService to load user details, usually from a database.
+<br>
+Third, we use PasswordEncoder, such as BCryptPasswordEncoder, to securely encode and verify passwords.
+<br>
+Spring Security uses AuthenticationManager and AuthenticationProvider to authenticate the user.
+<br>
+If authentication is successful, the authenticated user's information is stored in the SecurityContext.
+
+---
+
+#### 191. How to configure Authorization in Spring Security?
+
+We can configure authorization in two main ways.
+<br>
+First, request-level authorization using SecurityFilterChain. We can use methods hasRole(), and hasAuthority() to restrict access to specific endpoints.
+<br>
+Second, method-level authorization using annotations like @PreAuthorize and @PostAuthorize. For this, we need to enable method security using @EnableMethodSecurity.
+
+---
+
+#### 192. Explain basic authentication in Spring Security.
+
+Basic Authentication is a simple authentication mechanism provided by Spring Security.
+<br>
+In this approach, the client sends a username and password with every HTTP request using the Authorization header.
+<br>
+The credentials are combined and encoded using Base64 encoding.
+<br>
+Spring Security uses the BasicAuthenticationFilter to extract the credentials and authenticate the user through the AuthenticationManager.
+<br>
+We can enable Basic Authentication using the httpBasic() method in SecurityFilterChain.
+
+---
+
+#### 193. How to Enable and Disable CSRF in Spring Security?
+
+In Spring Security, CSRF protection is enabled by default.
+<br>
+To explicitly enable or disable CSRF protection, we can configure it using the csrf() method in SecurityFilterChain.
+
+---
+
+#### 194. What is a Filter Chain in Spring Security?
+
+A Filter Chain in Spring Security is a sequence of security filters that process incoming HTTP requests before they reach the controller.
+<br>
+Each filter performs a specific security task, such as authentication, CSRF protection, logout handling, or authorization.
+
+---
+
+#### 195. How to implement Spring Security in a simple Spring Boot application?
+
+To implement Spring Security in a Spring Boot application, we first add the spring-boot-starter-security dependency.
+<br>
+After adding this dependency, Spring Boot automatically enables basic security with default configurations.
+<br>
+Next, we create a SecurityConfig class and define a SecurityFilterChain bean.
+<br>
+Inside SecurityFilterChain, we configure which endpoints are publicly accessible and which require authentication using methods like permitAll() and authenticated().
+
+---
+
+#### 196. How to configure Spring Security in Spring MVC application?
+
+To configure Spring Security in a Spring MVC application, we first add the Spring Security dependencies.
+<br>
+Next, we create a security configuration class using @EnableWebSecurity.
+<br>
+We define a SecurityFilterChain bean to configure authentication, authorization, login, and logout rules.
+
+---
+
+#### 197. How to Get the Current Logged in User Details in Spring Security?
+
+In Spring Security, we can get the current logged-in user's details in 2 common ways.
+<br>
+First, we can use SecurityContextHolder to access the current SecurityContext and get the Authentication object.
+<br>
+Second, we can use the @AuthenticationPrincipal annotation to directly inject the current authenticated user's details into a controller method.
+
+---
+
+#### 198. What is @EnableWebSecurity Annotation?
+
+@EnableWebSecurity is an annotation provided by Spring Security that enables web security configuration in a Spring application.
+<br>
+We commonly use it along with @Configuration to define security rules using a SecurityFilterChain bean.
+
+---
+
+#### 199. What is OAuth and OAuth2 in Spring Security?
+
+OAuth stands for Open Authorization. It is an authorization framework that allows an application to access a user's protected resources without sharing the user's password.
+<br>
+OAuth 2.0 is a widely used version of this framework
