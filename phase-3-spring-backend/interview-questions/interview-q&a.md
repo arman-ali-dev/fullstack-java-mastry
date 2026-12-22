@@ -1599,7 +1599,7 @@ The ViewResolver identifies the actual view, and the View renders the response f
 
 ---
 
-#### 179.
+#### 179. What are the Key Components of Spring MVC Architecture?
 
 The key components of Spring MVC architecture are:
 
