@@ -200,10 +200,10 @@
 200.  What is the role of an AuthenticationProvider in Spring Security?
 201.  How to Secure an Endpoint in Spring Security?
 202.  What is method-level security in Spring Security?
-203.  What is the Difference Between Authentication and AuthenticationManager?
-204.  What is the Difference Between hasRole() and hasAnyRole() in Spring Security?
-205.  What is @GeneratedValue in Spring Data JPA?
-206.  What is the use of @Id in JPA?
+203.  What is the difference between AuthenticationManager and AuthenticationProvider?
+204.  What is the difference between preAuthorize() and postAuthorize()?
+205.  What is the Difference Between hasRole() and hasAnyRole() in Spring Security?
+206.  What is @GeneratedValue in Spring Data JPA?
 207.  What is Repository in Spring Data JPA?
 208.  What is JpaRepository?
 209.  What is the difference between CrudRepository and JpaRepository?

@@ -1814,3 +1814,173 @@ We commonly use it along with @Configuration to define security rules using a Se
 OAuth stands for Open Authorization. It is an authorization framework that allows an application to access a user's protected resources without sharing the user's password.
 <br>
 OAuth 2.0 is a widely used version of this framework
+
+---
+
+#### 200. What is the role of an AuthenticationProvider in Spring Security?
+
+AuthenticationProvider is an important component of Spring Security responsible for verifying user credentials.
+<br>
+It receives an authentication request from the AuthenticationManager and validates the user's credentials.
+<br>
+For example, DaoAuthenticationProvider uses UserDetailsService to load user details and PasswordEncoder to verify the password.
+<br>
+If the credentials are valid, it returns an authenticated Authentication object. Otherwise, it throws an authentication exception.
+
+---
+
+#### 201. How to Secure an Endpoint in Spring Security?
+
+We can secure an endpoint in Spring Security by configuring the SecurityFilterChain bean.
+<br>
+Using authorizeHttpRequests() and requestMatchers(), we can define access rules for different endpoints.
+<br>
+For example, we can use permitAll() to allow public access, authenticated() to allow only logged-in users, and hasRole() to restrict access to users with a specific role.
+
+---
+
+#### 202. What is method-level security in Spring Security?
+
+Method-level security in Spring Security allows us to secure individual methods based on user roles and permissions.
+<br>
+We can enable it using the @EnableMethodSecurity annotation.
+<br>
+Then, we can use annotations like @PreAuthorize and @PostAuthorize to define access rules.
+
+---
+
+#### 203. What is the difference between AuthenticationManager and AuthenticationProvider?
+
+AuthenticationManager and AuthenticationProvider are two important components of Spring Security.
+<br>
+AuthenticationManager is responsible for managing the authentication process. It receives an authentication request and delegates it to a suitable AuthenticationProvider.
+<br>
+AuthenticationProvider performs the actual authentication by verifying the user's credentials.
+<br>
+For example, ProviderManager is a common implementation of AuthenticationManager, and DaoAuthenticationProvider is an implementation of AuthenticationProvider.
+
+---
+
+#### 204. What is the difference between preAuthorize() and postAuthorize()?
+
+Both @PreAuthorize and @PostAuthorize are method-level security annotations in Spring Security.
+<br>
+@PreAuthorize checks the user's permissions before executing the method. If the user does not have permission, the method is not executed.
+<br>
+On the other hand, @PostAuthorize checks authorization after the method execution. It can also check the returned object using returnObject.
+
+---
+
+#### 205. What is the Difference Between hasRole() and hasAnyRole() in Spring Security?
+
+Both hasRole() and hasAnyRole() are used to check user roles in Spring Security.
+<br>
+The main difference is that hasRole() checks for a single specific role, whereas hasAnyRole() checks multiple roles.
+
+---
+
+#### 206. What is @GeneratedValue in Spring Data JPA?
+
+The @GeneratedValue annotation in JPA is used to automatically generate primary key values for an entity.
+<br>
+It is generally used along with the @Id annotation.
+<br>
+It supports four generation strategies: IDENTITY, SEQUENCE, TABLE, and AUTO.
+<br>
+For example, in MySQL, we commonly use GenerationType.IDENTITY, which generates the ID using the database's auto-increment mechanism.
+
+---
+
+#### 207. What is Repository in Spring Data JPA?
+
+A Repository in Spring Data JPA is an abstraction used to perform database operations.
+<br>
+It provides ready-made methods for common CRUD operations, such as saving, finding, updating, and deleting records.
+<br>
+We generally create a repository interface by extending JpaRepository or CrudRepository.
+
+---
+
+#### 208. What is JpaRepository?
+
+JpaRepository is an interface provided by Spring Data JPA.
+<br>
+It provides ready-made methods for CRUD operations, pagination, sorting, and JPA-specific operations.
+<br>
+We can create a repository interface by extending JpaRepository and passing the entity class and primary key data type.
+
+---
+
+#### 209. What is the difference between CrudRepository and JpaRepository?
+
+CrudRepository and JpaRepository are interfaces provided by Spring Data.
+<br>
+CrudRepository provides basic CRUD operations, such as saving, finding, updating, and deleting records.
+<br>
+On the other hand, JpaRepository provides CRUD operations along with additional features like pagination, sorting, flushing, and batch operations.
+
+---
+
+#### 210. What is the use of save() method?
+
+The save() method in Spring Data JPA is used to insert or update an entity in the database. If the entity is new, it generally performs an INSERT operation. If the entity already exists, it updates the existing record. The save() method returns the saved entity.
+<br>
+Internally, Spring Data JPA uses the EntityManager's persist()
+
+---
+
+#### 211. What are derived query methods?
+
+Derived query methods in Spring Data JPA are methods whose queries are automatically generated based on their method names.
+<br>
+We don't need to write SQL or JPQL queries manually.
+
+---
+
+#### 212. What is @Query annotation?
+
+The @Query annotation in Spring Data JPA is used to define custom queries directly inside repository interfaces. It is useful when derived query methods are not sufficient for complex database operations.
+<br>
+By default, it supports JPQL. We can also write native SQL queries by setting nativeQuery to true.
+
+---
+
+#### 213. What is the difference between JPQL and SQL?
+
+SQL and JPQL are both used to perform database operations, but they work differently.
+<br>
+SQL stands for Structured Query Language. It works directly with database tables and columns.
+<br>
+JPQL stands for Java Persistence Query Language. It works with entity classes and their properties instead of database tables and columns.
+
+---
+
+#### 214. What is nativeQuery in Spring Data JPA?
+
+Native query in Spring Data JPA is used to execute SQL queries directly the database instead of using JPQL. We can enable it by setting nativeQuery = true in the @Query annotation.
+
+---
+
+#### 215. What is pagination in Spring Data JPA?
+
+Pagination in Spring Data JPA is used to retrieve large amounts of data in smaller pages instead of fetching all records at once.
+<br>
+Spring Data JPA provides Pageable, PageRequest, and Page to implement pagination.
+
+---
+
+#### 216. What is sorting in Spring Data JPA?
+
+Sorting in Spring Data JPA is used to arrange database records in ascending or descending order based on a particular field.
+<br>
+Spring Data JPA provides the Sort class to implement sorting.
+
+---
+
+#### 217. What is the difference between save() and saveAndFlush()?
+
+Both save() and saveAndFlush() methods are used to save entities in Spring Data JPA.
+<br>
+The main difference is that save() saves the entity, but the SQL query may execute later during flushing.
+<br>
+On the other hand, saveAndFlush() saves the entity and immediately triggers a flush operation to synchronize pending changes with the database.
