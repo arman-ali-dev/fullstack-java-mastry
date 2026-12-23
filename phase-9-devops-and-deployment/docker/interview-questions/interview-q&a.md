@@ -1,0 +1,146 @@
+#### 1. What is Docker and containerization?
+
+Docker is a platform used to build, package, and run applications inside containers.
+<br>
+Containerization is the process of packaging an application along with its dependencies into an isolated environment called a container.
+
+---
+
+#### 2. What is a Docker Container?
+
+A Docker Container is a lightweight and isolated environment used to run an application along with its required dependencies.
+<br>
+It is a running instance of a Docker Image.
+
+---
+
+#### 3. What Is the Difference Between a Docker Image and a Docker Container?
+
+A Docker Image is a read-only template that contains an application and its required dependencies. It is used to create containers.
+<br>
+On the other hand, a Docker Container is a running instance of a Docker Image where the application actually executes.
+
+---
+
+#### 4. What are the Features of Docker?
+
+1. Scalability: We can create multiple containers to handle increasing application traffic.
+2. Fast Deployment: Containers can be started and deployed quickly.
+3. Version Control: Docker images support different versions using tags.
+
+---
+
+#### 5. Explain the components of docker.
+
+Docker has several important components that work together to build, distribute, and run applications.
+
+1. Docker Client: It allows users to interact with Docker using commands.
+2. Docker Daemon: It manages Docker operations, such as building images and running containers.
+3. Docker Image: It is a read-only template used to create containers.
+4. Docker Container: It is a running instance of a Docker image.
+5. Docker Registry: It stores and distributes Docker images. Docker Hub is a popular example.
+6. Dockerfile: It contains instructions to build a Docker image.
+7. Docker Volume: It is used to persist data outside the container's writable layer.
+8. Docker Network: It allows containers to communicate with each other.
+
+---
+
+#### 6. Can you tell what is the functionality of a Hypervisor?
+
+A hypervisor is a software that creates and manages multiple virtual machines on a single physical machine.
+<br>
+Its main functionality is to allocate hardware resources such as CPU, RAM, and storage to different virtual machines.
+
+---
+
+#### 7. Difference between Docker and Virtualization?
+
+Virtualization creates multiple virtual machines using a hypervisor. Each virtual machine has its own operating system, which requires more resources.
+<br>
+On the other hand, Docker uses containerization. So containers are lightweight and they can start faster.
+
+---
+
+#### 8. What Are the States of a Docker Container?
+
+A Docker container has five commonly used states:
+
+1. Created: The container is created but has not started yet.
+2. Running: The container is actively executing its main process.
+3. Paused: The container's processes are temporarily frozen.
+4. Stopped or Exited: The container's main process has finished or been stopped.
+5. Restarting: The container is in the process of restarting.
+
+We can check container states using the docker ps -a command.
+
+---
+
+#### 9. What Is a Dockerfile?
+
+A Dockerfile is a text file that contains a set of instructions to build a Docker image.
+<br>
+It defines the base image, working directory, application files, dependencies, and the command to run the application.
+
+---
+
+#### 10. What Is the Difference Between CMD and ENTRYPOINT?
+
+CMD and ENTRYPOINT are Dockerfile instructions used to define what happens when a container starts.
+<br>
+The main difference is that CMD provides default commands or arguments, which can be overridden at runtime.
+<br>
+ENTRYPOINT defines the main executable of the container. Runtime arguments are normally passed to it instead of replacing it.
+
+---
+
+#### 11. What Is the Difference Between ARG and ENV Instructions in a Dockerfile?
+
+ARG and ENV are used to define variables in a Dockerfile, but they have different purposes.
+<br>
+ARG is used to define build-time variables. We can pass values to ARG using the --build-arg option during the Docker build process.
+<br>
+ENV is used to define environment variables that are available during the image build and inside the running container.
+
+---
+
+#### 12. Why do we use base image?
+
+A base image is the starting point of a Docker image.
+<br>
+We use a base image to get a pre-configured environment, such as an operating system, runtime, and required system libraries.
+<br>
+It saves time because we don't need to install and configure everything manually.
+
+---
+
+#### 13. What Is the Difference Between ADD and COPY in a Dockerfile?
+
+Both ADD and COPY are Dockerfile instructions used to copy files and directories into a Docker image.
+<br>
+The main difference is that COPY only copies files and directories, whereas ADD provides additional functionality.
+<br>
+ADD can automatically extract supported local tar archives and download files from remote URLs.
+
+---
+
+#### 14. What Is the Docker Build Context, and What Is the Purpose of a .dockerignore File?
+
+Docker build context is the set of files and directories that are made available to Docker during the image build process.
+<br>
+For example, when we run docker build -t my-app ., the current directory becomes the build context.
+<br>
+A .dockerignore file is used to exclude unnecessary files and directories from the build context.
+
+---
+
+#### 15. How Do You Create a Multi-Stage Build in Docker?
+
+A multi-stage build is a Docker technique that allows us to use multiple FROM instructions in a single Dockerfile.
+<br>
+It is mainly used to reduce the size of the final Docker image.
+<br>
+In the first stage, we build the application using tools like Maven and JDK.
+<br>
+In the second stage, we use a lightweight runtime image and copy only the generated application artifact from the first stage.
+<br>
+For example, in a Spring Boot application, we can build the JAR file using Maven in the first stage and run it using a Java runtime image in the second stage.
