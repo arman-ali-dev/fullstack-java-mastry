@@ -144,3 +144,28 @@ In the first stage, we build the application using tools like Maven and JDK.
 In the second stage, we use a lightweight runtime image and copy only the generated application artifact from the first stage.
 <br>
 For example, in a Spring Boot application, we can build the JAR file using Maven in the first stage and run it using a Java runtime image in the second stage.
+
+---
+
+#### 16. What Are the Best Practices to Reduce Docker Image Size?
+
+There are several best practices to reduce Docker image size:
+
+1. Use lightweight base images instead of heavy images.
+2. Use multi-stage builds to separate the build environment from the runtime environment.
+3. Use a .dockerignore file to exclude unnecessary files from the build context.
+4. Remove unnecessary dependencies and packages.
+5. Copy only the required application files into the final image.
+6. Use specific base image versions for consistent builds.
+
+---
+
+#### 17. What is Docker Hub?
+
+Docker Hub is online repository used to store, manage, and share Docker images.
+<br>
+It allows developers to download existing images and upload their own images.
+
+---
+
+#### 18. What Is the Difference Between a Docker Registry and Docker Hub?
