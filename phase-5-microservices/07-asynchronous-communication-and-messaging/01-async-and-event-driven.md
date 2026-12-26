@@ -2,6 +2,8 @@
 
 (Sirf theory. RabbitMQ aur Kafka baad me.)
 
+Part A: Asynchronous Communication, Part B: EDA, Part C: Message Broker Concepts
+
 ---
 
 # Part A: Asynchronous Communication
@@ -50,33 +52,33 @@ Order   |--message--> [ beech ki jagah ] --> Email (jab free ho)
         aage badh gaya
 ```
 
-Beech ki jagah message ko sambhal kar rakhti hai. Ise **Message Broker** kehte hain. Iske baare me agle topic me detail se padhoge.
+Beech ki jagah message ko sambhal kar rakhti hai. Ise **Message Broker** kehte hain. Iske baare me Part C me padhoge.
 
 ## A.4 Fayde aur nuksaan
 
-| Fayde | Matlab |
-|---|---|
-| **Fast response** | User ko turant jawab |
-| **Loose coupling** | Bhejne wale ko sunne wale ka address nahi chahiye |
-| **Failure sehna** | Email Service band ho, toh message baad me process ho sakta hai |
-| **Load sambhalna** | Ek saath 10,000 orders aaye toh messages line me lagte hain |
+| Fayde              | Matlab                                                          |
+| ------------------ | --------------------------------------------------------------- |
+| **Fast response**  | User ko turant jawab                                            |
+| **Loose coupling** | Bhejne wale ko sunne wale ka address nahi chahiye               |
+| **Failure sehna**  | Email Service band ho, toh message baad me process ho sakta hai |
+| **Load sambhalna** | Ek saath 10,000 orders aaye toh messages line me lagte hain     |
 
 (Loose coupling = services ek doosri par kam nirbhar.)
 
-| Nuksaan | Matlab |
-|---|---|
-| Turant jawab nahi | Kaam hua ya nahi, abhi pata nahi |
-| Debugging mushkil | Flow kai jagah bikhar jata hai |
-| Extra server | Message Broker chalana aur sambhalna padta hai |
+| Nuksaan           | Matlab                                         |
+| ----------------- | ---------------------------------------------- |
+| Turant jawab nahi | Kaam hua ya nahi, abhi pata nahi               |
+| Debugging mushkil | Flow kai jagah bikhar jata hai                 |
+| Extra server      | Message Broker chalana aur sambhalna padta hai |
 
 ## A.5 Kab kya use karein
 
-| Situation | Kaunsa |
-|---|---|
-| "Stock hai kya?" (jawab abhi chahiye) | Synchronous |
-| Login check | Synchronous |
-| Order ka mail | Asynchronous |
-| Report banana | Asynchronous |
+| Situation                             | Kaunsa       |
+| ------------------------------------- | ------------ |
+| "Stock hai kya?" (jawab abhi chahiye) | Synchronous  |
+| Login check                           | Synchronous  |
+| Order ka mail                         | Asynchronous |
+| Report banana                         | Asynchronous |
 
 > Interview me dhyan: **REST ko `@Async` thread me call karna** aur services ke beech **message se baat karna** alag cheezein hain. Pehle me caller sirf apna thread free karta hai, doosri service ka up hona phir bhi zaruri hai.
 
@@ -99,22 +101,22 @@ School me ghanti bajti hai. Ghanti sirf batati hai ki period khatam hua. Kaun ky
 
 > **Event** = "kuch **ho chuka** hai" ki khabar.
 
-| | Command | Event |
-|---|---|---|
-| Matlab | "Ye karo" | "Ye ho gaya" |
-| Example | `SendEmail` | `OrderPlaced` |
-| Kisko | Ek khaas service | Jo bhi sunna chahe |
-| Naam | Order jaisa | Past tense |
+|         | Command          | Event              |
+| ------- | ---------------- | ------------------ |
+| Matlab  | "Ye karo"        | "Ye ho gaya"       |
+| Example | `SendEmail`      | `OrderPlaced`      |
+| Kisko   | Ek khaas service | Jo bhi sunna chahe |
+| Naam    | Order jaisa      | Past tense         |
 
 ## B.3 Event-Driven Architecture kya hai
 
 > **Event-Driven Architecture (EDA)** = aisa design jisme services **Event batati hain**, aur jisko matlab ho wo khud apna kaam karta hai.
 
-| Role | Kaam |
-|---|---|
-| **Producer** | Event bhejta hai |
+| Role               | Kaam                                   |
+| ------------------ | -------------------------------------- |
+| **Producer**       | Event bhejta hai                       |
 | **Message Broker** | Event leta hai aur aage pahunchata hai |
-| **Consumer** | Event sunkar kaam karta hai |
+| **Consumer**       | Event sunkar kaam karta hai            |
 
 ```text
                                     ┌──> Inventory Service
@@ -157,43 +159,133 @@ Flow samajhne ke liye Distributed Tracing kaam aati hai.
 
 ## B.6 Synchronous vs EDA
 
-| | Synchronous (REST) | EDA |
-|---|---|---|
-| Coupling | Tight | Loose |
-| Jawab | Turant | Baad me |
-| Data | Turant consistent ho sakta hai | Eventual Consistency |
-| Naya feature | Aksar caller badalna padta hai | Naya Consumer jodo |
-| Debug | Aasan | Mushkil |
+|              | Synchronous (REST)             | EDA                  |
+| ------------ | ------------------------------ | -------------------- |
+| Coupling     | Tight                          | Loose                |
+| Jawab        | Turant                         | Baad me              |
+| Data         | Turant consistent ho sakta hai | Eventual Consistency |
+| Naya feature | Aksar caller badalna padta hai | Naya Consumer jodo   |
+| Debug        | Aasan                          | Mushkil              |
 
 Real projects me **dono saath** use hote hain.
 
 ---
 
+# Part C: Message Broker Concepts
+
+## C.1 Problem
+
+Order Service ne Email Service ko seedha message bheja. Par Email Service us waqt **band** hai. Message kahan jayega? Kho jayega.
+
+Aur 1000 messages ek saath aa gaye, Email Service itne sambhal hi nahi sakti.
+
+Hume beech me koi chahiye jo message **le, sambhal kar rakhe aur sahi jagah pahunchaye**.
+
+## C.2 Message Broker
+
+Post office tumhari chitthi leta hai, rakhta hai aur sahi pate tak pahunchata hai. Tum khud dene nahi jate.
+
+**Isi cheez ka asli naam hai Message Broker.**
+(Example sirf samjhane ke liye tha. Aage se hum sirf Message Broker bolenge.)
+
+> **Message Broker** = services ke beech ka server jo messages leta, rakhta aur aage deta hai.
+
+**Message** = bheja jane wala data, jaise `orderId = 101, amount = 500`. Event bhi aksar message ban kar hi jata hai.
+
+## C.3 Producer aur Consumer
+
+| Naam         | Kaam                                       | Example       |
+| ------------ | ------------------------------------------ | ------------- |
+| **Producer** | Message **bhejta** hai                     | Order Service |
+| **Consumer** | Message **leta aur us par kaam karta** hai | Email Service |
+
+```text
+Producer ──message──> Message Broker ──message──> Consumer
+```
+
+Ek hi service dono ho sakti hai. Payment Service `OrderPlaced` leti hai (Consumer) aur `PaymentCompleted` bhejti hai (Producer).
+
+## C.4 Queue
+
+Ration ki dukaan ki line me log khade hote hain. Jo counter khali hota hai, wo agle aadmi ko bulata hai. Ek aadmi ka kaam ek hi counter karta hai.
+
+**Isi cheez ka asli naam hai Queue.**
+(Example sirf samjhane ke liye tha. Aage se hum sirf Queue bolenge.)
+
+> **Queue** = messages ki line, jisme **har message kisi ek Consumer** ko milta hai.
+
+```text
+Producer → [ M3 | M2 | M1 ] → Consumer A  (M1)
+                            → Consumer B  (M2)
+                            → Consumer A  (M3)
+```
+
+- Aam taur par pehle aaya message pehle nikalta hai.
+- Consumers badha do, kaam **baant** jata hai aur jaldi hota hai.
+- Consumer band ho, toh message Queue me ruka reh sakta hai.
+- Kaam ho jane par Consumer Broker ko "ho gaya" batata hai, tab message hatta hai. Is khabar ko **Acknowledgement** kehte hain.
+
+## C.5 Topic
+
+YouTube channel par video aati hai toh **har subscriber** ko milti hai.
+
+**Isi cheez ka asli naam hai Topic.**
+(Example sirf samjhane ke liye tha. Aage se hum sirf Topic bolenge.)
+
+> **Topic** = ek naam wali category, jis par bheja message **har subscriber** ko milta hai.
+
+```text
+                                  ┌──> Email Service
+Order Service → [ order-placed ] ─┼──> Inventory Service
+                    (Topic)       └──> Invoice Service
+```
+
+(Subscriber = wo Consumer jisne bola hai ki "is Topic ke messages mujhe chahiye".)
+
+Is tareeke ko **Publish/Subscribe (Pub/Sub)** kehte hain.
+
+## C.6 Queue vs Topic
+
+|               | Queue                          | Topic                         |
+| ------------- | ------------------------------ | ----------------------------- |
+| Message kisko | Kisi **ek** Consumer ko        | **Har** subscriber ko         |
+| Maqsad        | Kaam baantna                   | Khabar failana                |
+| Example       | 1000 mail 3 workers me baantna | Order ki khabar 3 services ko |
+
+> Dhyan do: ye **general idea** hai. RabbitMQ aur Kafka ise apne apne tareeke se banate hain, wo baad me padhoge.
+
+---
+
 ## Common confusion
 
-| Galat samajh | Sahi baat |
-|---|---|
-| Asynchronous matlab EDA | EDA aksar Asynchronous hoti hai, par har Asynchronous message Event nahi hota |
-| Event aur Command same | Event khabar hai, Command aadesh |
-| EDA hamesha behtar | Jahan turant jawab chahiye, REST behtar |
-| Broker laga diya, data kabhi nahi khoyega | Sahi setup aur failure handling phir bhi chahiye |
+| Galat samajh                              | Sahi baat                                                                     |
+| ----------------------------------------- | ----------------------------------------------------------------------------- |
+| Asynchronous matlab EDA                   | EDA aksar Asynchronous hoti hai, par har Asynchronous message Event nahi hota |
+| Event aur Command same                    | Event khabar hai, Command aadesh                                              |
+| EDA hamesha behtar                        | Jahan turant jawab chahiye, REST behtar                                       |
+| Topic aur Queue same                      | Queue me ek ko milta hai, Topic me har subscriber ko                          |
+| Broker laga diya, data kabhi nahi khoyega | Sahi setup aur failure handling phir bhi chahiye                              |
 
 ---
 
 ## Quick Revision
 
-| Concept | Ek line |
-|---|---|
-| Synchronous | Jawab ka wait |
-| Asynchronous | Bhejo aur aage badho |
-| Event | Ho chuki cheez ki khabar |
-| Command | Kaam karne ka aadesh |
-| EDA | Events par chalne wala design |
-| Producer / Consumer | Bhejne wala / sunne wala |
-| Message Broker | Beech me message sambhalne wala |
-| Eventual Consistency | Data kuch der baad match |
-| Idempotent Consumer | Duplicate se nuksaan nahi |
-| Saga | Fail hone par pichle kaam ulatna |
+| Concept              | Ek line                               |
+| -------------------- | ------------------------------------- |
+| Synchronous          | Jawab ka wait                         |
+| Asynchronous         | Bhejo aur aage badho                  |
+| Event                | Ho chuki cheez ki khabar              |
+| Command              | Kaam karne ka aadesh                  |
+| EDA                  | Events par chalne wala design         |
+| Producer / Consumer  | Bhejne wala / sunne wala              |
+| Message Broker       | Beech me message sambhalne wala       |
+| Queue                | Har message ek Consumer ko            |
+| Topic                | Har message sab subscribers ko        |
+| Pub/Sub              | Publish karo, sab subscribers ko mile |
+| Acknowledgement      | "Kaam ho gaya" ki khabar              |
+| Eventual Consistency | Data kuch der baad match              |
+| Idempotent Consumer  | Duplicate se nuksaan nahi             |
+| Saga                 | Fail hone par pichle kaam ulatna      |
 
 ---
 
