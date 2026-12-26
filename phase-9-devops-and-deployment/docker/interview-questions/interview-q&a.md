@@ -169,3 +169,91 @@ It allows developers to download existing images and upload their own images.
 ---
 
 #### 18. What Is the Difference Between a Docker Registry and Docker Hub?
+
+A Docker Registry is a service used to store, manage, and distribute Docker images.
+<br>
+Docker Hub is a cloud-based Docker Registry provided by Docker.
+
+---
+
+#### 19. Can a Paused Container Be Removed From Docker?
+
+Yes, we can also forcefully remove a paused container using the docker rm -f command.
+
+---
+
+#### 20. What Is the Difference Between docker rm and docker rmi?
+
+The docker rm command is used to remove Docker containers, whereas the docker rmi command is used to remove Docker images.
+
+---
+
+#### 21. Describe the Lifecycle of a Docker Container.
+
+The main stages are:
+
+1. Created: The container is created but not started.
+2. Running: The container starts executing its main process.
+3. Paused: The container's processes are temporarily frozen.
+4. Stopped or Exited: The container's main process has stopped.
+5. Removed: The container is permanently deleted.
+
+---
+
+#### 22. What is Docker Client?
+
+Docker Client is a command-line interface that allows users to interact with Docker.
+<br>
+It sends commands to the Docker Daemon, which performs operations such as creating, running, stopping, and removing containers.
+
+---
+
+#### 23. What is Docker Daemon?
+
+Docker Daemon is a background service that manages Docker objects such as containers, images, networks, and volumes.
+
+---
+
+#### 24. How Do the Docker Daemon and the Docker Client Communicate With Each Other?
+
+Docker Client and Docker Daemon communicate with each other through the Docker Engine API, which is based on REST APIs.
+<br>
+For example, when we execute the docker run nginx command, the Docker Client sends an API request to the Docker Daemon.
+
+---
+
+#### 25. Where Are Docker Volumes Stored?
+
+Docker volumes are stored on the Docker host machine's filesystem, not inside the container.
+<br>
+We can use the docker volume inspect command to find the exact storage location of a volume.
+
+---
+
+#### 26. What Is the Difference Between Docker Volumes, Bind Mounts, and tmpfs Mounts?
+
+Docker provides three main types of mounts: Volumes, Bind Mounts, and tmpfs Mounts.
+
+1. Volumes: These are managed by Docker and are used to store persistent data. They remain available even after the container is removed.
+2. Bind Mounts: These connect a specific file or directory from the host machine to a container. They are commonly used during development.
+3. tmpfs Mounts: These store temporary data in the host's memory instead of persistent storage. The data is lost when the container stops or restarts.
+
+---
+
+#### 27. How Do You Share Data Between Containers in Docker?
+
+We can share data between Docker containers using Docker Volumes or Bind Mounts.
+<br>
+First, we create a Docker Volume and then mount the same volume into multiple containers.
+
+---
+
+#### 28. What Is the Difference Between a Docker Image and a Layer?
+
+A Docker image is a read-only template that contains everything required to run an application, such as code, dependencies, libraries, and configuration.
+<br>
+A Docker layer is an individual part of that image, created by Dockerfile instructions.
+
+---
+
+#### 29. How Does Docker's Build Cache Work?
