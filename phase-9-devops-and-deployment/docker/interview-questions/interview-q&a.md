@@ -257,3 +257,83 @@ A Docker layer is an individual part of that image, created by Dockerfile instru
 ---
 
 #### 29. How Does Docker's Build Cache Work?
+
+When Docker builds an image, it checks whether the result of an instruction can be reused from the cache.
+<br>
+If the instruction and its relevant inputs have not changed, Docker reuses the cached layer instead of executing it again.
+<br>
+However, if an instruction changes or its relevant input files change, Docker rebuilds that layer and the subsequent dependent layers.
+
+---
+
+#### 30. What Is Docker Compose?
+
+Docker Compose is a tool used to define and manage multi-container Docker applications.
+<br>
+It allows us to configure multiple services, networks, and volumes in a single YAML file, usually named compose.yaml.
+<br>
+For example, in a Spring Boot application, we can define a Spring Boot service and a MySQL database in the same Compose file.
+<br>
+Instead of running multiple docker run commands, we can start all the services using a single command:
+<br>
+docker compose up -d
+<br>
+Similarly, we can stop and remove the Compose application's containers and networks using:
+<br>
+docker compose down
+
+---
+
+#### 31. What Is the Difference Between a Dockerfile and a docker-compose.yml File?
+
+A Dockerfile contains instructions to build a Docker image. It defines the base image, application files, dependencies, and startup command.
+<br>
+On the other hand, a Docker Compose file is used to define and manage multiple services in a single YAML file.
+
+---
+
+#### 32. Can You Use JSON Instead of YAML When Writing a Docker Compose File?
+
+Yes, Docker Compose supports both YAML and JSON formats.
+<br>
+If we use a JSON file, we can specify it using the -f option.
+<br>
+For example: docker compose -f compose.json up -d
+
+---
+
+#### 33. How Do You Ensure Container 1 Runs Before Container 2 When Using Docker Compose?
+
+In Docker Compose, we can use the depends_on property to control the startup order of containers.
+<br>
+For example, if we have a Spring Boot application and a MySQL database, we can make the Spring Boot service depend on the MySQL service.
+
+---
+
+#### 34. How Do You Scale Docker Containers Horizontally?
+
+Horizontal scaling in Docker means increasing the number of container instances running the same application to handle more incoming requests.
+<br>
+For example, if one Spring Boot container cannot handle the application traffic, we can run multiple instances of that container.
+<br>
+Docker Compose provides the --scale option to increase the number of replicas.
+
+---
+
+#### 35. What Is the Purpose of the HEALTHCHECK Instruction in a Dockerfile?
+
+The HEALTHCHECK instruction in a Dockerfile is used to monitor the health of a running container.
+<br>
+It periodically executes a command to check whether the application inside the container is working properly or not.
+<br>
+For example, in a Spring Boot application, we can use the Spring Boot Actuator health endpoint to check the application's health.
+<br>
+If the health check succeeds, the container is marked as healthy. If it fails repeatedly, the container is marked as unhealthy.
+
+---
+
+#### 36. How Do You Update a Docker Container Without Losing Data?
+
+To update a Docker container without losing data, we should use Docker volumes or bind mounts for persistent storage.
+
+---
