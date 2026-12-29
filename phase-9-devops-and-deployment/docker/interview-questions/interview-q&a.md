@@ -337,3 +337,195 @@ If the health check succeeds, the container is marked as healthy. If it fails re
 To update a Docker container without losing data, we should use Docker volumes or bind mounts for persistent storage.
 
 ---
+
+#### 37. Explain the Docker architecture.
+
+Docker follows a client-server architecture. Its main components are Docker Client, Docker Host, and Docker Registry.
+<br>
+The Docker Client is the interface through which users interact with Docker. It sends requests to the Docker Daemon using the Docker Engine API.
+<br>
+The Docker Host runs the Docker Daemon, which manages Docker images, containers, networks, and volumes.
+<br>
+Docker Registry is used to store and distribute Docker images. Docker Hub is a popular example of a Docker Registry.
+<br>
+For example, when we execute the docker run nginx command, the Docker Client sends a request to the Docker Daemon. The daemon checks whether the Nginx image is available locally. If not, it pulls the image from a registry, creates a container, and starts it.
+
+---
+
+#### 38. What does docker run do internally? Explain the flags -d, --name, -p, -e, -it, --rm.
+
+when we execute the docker run nginx command, the Docker Client sends a request to the Docker Daemon. The daemon checks whether the Nginx image is available locally. If not, it pulls the image from a registry, creates a container, and starts it.
+<br>
+Docker run provides several useful flags:
+
+1. -d runs the container in detached mode, meaning in the background.
+2. --name assigns a custom name to the container.
+3. -p maps a host port to a container port.
+4. -e sets environment variables inside the container.
+5. -it runs the container in interactive mode with a terminal.
+6. --rm automatically removes the container when it stops.
+
+---
+
+#### 39. How do you see the logs of a container, and how do you go inside a running container?
+
+We can use the docker logs command to view the logs of a container.
+<br>
+To enter a running container, we use the docker exec command.
+
+---
+
+#### 40. What is port mapping?
+
+Port mapping in Docker is used to connect a port on the host machine to a port inside a container.
+<br>
+It allows us to access an application running inside a container from the host machine.
+<br>
+We use the -p flag to configure port mapping.
+
+---
+
+#### 41. How do you pass configuration to a container?
+
+We can pass configuration to a Docker container using environment variables, environment files and configuration files.
+<br>
+
+1. First, we can use the -e flag with the docker run command to pass individual environment variables.
+2. Second, we can use the --env-file option to pass multiple environment variables from a file.
+3. Third, we can use bind mounts to provide configuration files to the container.
+
+---
+
+#### 42. Why does a container sometimes stop immediately after starting?
+
+A Docker container sometimes stops immediately after starting because its main process has exited or crashed.
+<br>
+A container remains running as long as its main process is running.
+<br>
+There can be several reasons for this, such as an application crash, an incorrect ENTRYPOINT or CMD instruction, missing configuration, or insufficient memory.
+
+---
+
+#### 43. RUN vs CMD vs ENTRYPOINT: what is the difference?
+
+RUN, CMD, and ENTRYPOINT are three different instructions used in a Dockerfile.
+<br>
+RUN executes commands during the image build process. It is commonly used to install packages and dependencies.
+<br>
+CMD provides the default command or arguments when a container starts. However, it can be overridden by providing a command at runtime.
+<br>
+ENTRYPOINT defines the main executable that runs when the container starts. Runtime arguments are generally passed to the ENTRYPOINT instead of replacing it.
+
+---
+
+#### 44. Write a Dockerfile for a Spring Boot application and explain each line.
+
+Here is a simple Dockerfile for a Spring Boot application using Java 21.
+
+```dockerfile
+FROM eclipse-temurin:21-jre
+
+WORKDIR /app
+
+COPY target/*.jar app.jar
+
+EXPOSE 8080
+
+ENTRYPOINT ["java", "-jar", "app.jar"]
+```
+
+Let me explain each instruction.
+<br>
+First, FROM specifies the base image. Here, we are using Java 21 JRE.
+<br>
+WORKDIR sets the working directory inside the container to `/app`.
+<br>
+COPY copies the generated Spring Boot JAR file from the target directory into the container.
+<br>
+EXPOSE documents that the application listens on port 8080 inside the container.
+<br>
+Finally, ENTRYPOINT specifies the command that starts the Spring Boot application.
+<br>
+We can build the image using `docker build -t spring-app:1.0 .` and run the container using `docker run -d -p 8080:8080 spring-app:1.0`.
+<br>
+This way, we can package and run our Spring Boot application inside a Docker container.
+
+---
+
+#### 45. What is a Docker volume?
+
+A Docker volume is a storage mechanism used to persist data.
+<br>
+Normally, data stored in a container's writable layer is lost when the container is removed.
+<br>
+Docker volumes solve this problem by storing data independently of the container.
+
+---
+
+#### 46. What is the Docker network?
+
+A Docker network is a mechanism that allows Docker containers to communicate with each other.
+
+---
+
+#### 47. What is a Docker health check?
+
+A Docker health check is a mechanism used to monitor the health of an application running inside a container.
+<br>
+It periodically executes a command to check whether the application is working properly or not.
+<br>
+Docker provides three health statuses: starting, healthy, and unhealthy.
+
+---
+
+#### 48. How do you add a health check to a Spring Boot container?
+
+To add a health check to a Spring Boot container, I use Spring Boot Actuator.
+<br>
+First, I add the Spring Boot Actuator dependency to my project and expose the health endpoint /actuator/health.
+<br>
+Next, I add the HEALTHCHECK instruction in the Dockerfile. It periodically sends a request to the health endpoint using curl.
+<br>
+If the endpoint responds successfully, Docker marks the container as healthy. Otherwise, after the configured number of consecutive failures, Docker marks it as unhealthy.
+
+---
+
+#### 49. What is an image tag?
+
+A Docker image tag is a label used to identify a specific version or variant of a Docker image.
+<br>
+If we don't specify a tag, Docker uses the latest tag by default.
+
+---
+
+#### 50. How do you push your image to Docker Hub?
+
+First, I log in to Docker Hub using the docker login command.
+<br>
+Second, I tag my local image with my Docker Hub username, repository name, and version tag using the docker tag command.
+<br>
+Third, I use the docker push command to upload the image to Docker Hub.
+
+---
+
+#### 51. Your Spring Boot container is running but you cannot open it in the browser. What do you check?
+
+1. First, I would check the container status using docker ps.
+2. Second, I would verify the port mapping.
+3. Third, I would check the application logs using docker logs to identify any startup errors.
+
+---
+
+#### 52. How would you run your microservices together on one machine?
+
+I would use Docker Compose to run multiple microservices on a single machine.
+
+---
+
+#### 53. In Compose, how do services talk to each other?
+
+In Docker Compose, services communicate with each other through a shared network.
+<br>
+By default, Docker Compose creates a bridge network and connects all services to it.
+<br>
+Each service can communicate with another service using its service name instead of its IP address.

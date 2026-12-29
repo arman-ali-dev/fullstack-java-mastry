@@ -42,13 +42,12 @@
 42. Why does a container sometimes stop immediately after starting?
 43. RUN vs CMD vs ENTRYPOINT: what is the difference?
 44. Write a Dockerfile for a Spring Boot application and explain each line.
-45. What is Docker layer caching?
-46. What is a Docker volume?
-47. What is the Docker network? What are the Docker network types?
-48. What is a Docker health check?
-49. How do you add a health check to a Spring Boot container?
-50. What is an image tag?
-51. How do you push your image to Docker Hub?
-52. Your Spring Boot container is running but you cannot open it in the browser. What do you check?
-53. How would you run your microservices together on one machine?
-54. In Compose, how do services talk to each other?
+45. What is a Docker volume?
+46. What is the Docker network? What are the Docker network types?
+47. What is a Docker health check?
+48. How do you add a health check to a Spring Boot container?
+49. What is an image tag?
+50. How do you push your image to Docker Hub?
+51. Your Spring Boot container is running but you cannot open it in the browser. What do you check?
+52. How would you run your microservices together on one machine?
+53. In Compose, how do services talk to each other?
