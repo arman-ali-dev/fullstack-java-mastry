@@ -1,14 +1,14 @@
 ## Must Prepare
 
-1. What is the Java Collections Framework?
-2. What are the main interfaces in the Collections Framework?
-3. What is the difference between List, Set, and Queue?
-4. What is the difference between a collection and a data structure?
-5. Why use it instead of arrays?
-6. Can we change the size of an array after creation?
-7. Which is faster: an array or an ArrayList?
-8. Explain the Collection hierarchy.
-9. Why does `Map` not extend `Collection`?
+1.  What is the Java Collections Framework?
+2.  What are the main interfaces in the Collections Framework?
+3.  What is the difference between List, Set, and Queue?
+4.  What is the difference between a collection and a data structure?
+5.  Why use it instead of arrays?
+6.  Can we change the size of an array after creation?
+7.  Which is faster: an array or an ArrayList?
+8.  Explain the Collection hierarchy.
+9.  Why does `Map` not extend `Collection`?
 10. What is the difference between `Collection` and `Collections`?
 11. How does the for-each loop work internally with `Iterable` and `Iterator`?
 12. What is the difference between Iterable and Iterator?
@@ -57,3 +57,21 @@
 55. How can we implement an LRU cache using LinkedHashMap?
 56. How can we sort a Map by keys and values?
 57. How does LinkedHashMap maintain insertion order?
+58. What is the difference between Array and Collection in Java?
+59. What are the advantages of the collection Framework?
+60. What is the difference between an Iterator and an Enumeration?
+61. What is BlockingQueue in Java?
+62. Differentiate between HashSet and HashMap.
+63. Differentiate between HashSet and HashTable.
+64. How can you synchronize an ArrayList in Java?
+65. What will happen if you use HashMap in a multithreaded Java application?
+66. What will happen if two different keys of HashMap return the same hashcode()?
+67. What is WeakHashMap?
+68. What is UnsupportedOperationException?
+69. How to make a Collection Read-Only in Java?
+70. How TreeMap works in Java?
+71. Can you explain how elements are stored in memory for both regular arrays and ArrayLists in Java? . Explain.
+72. Explain the method to convert ArrayList to Array and Array to ArrayList.
+73. Differentiate between PriorityQueue and TreeSet.
+74. Differentiate between the Singly Linked List and Doubly Linked List.
+75. Differentiate between Queue and Deque.

@@ -1,14 +1,14 @@
 ## Must Prepare
 
-1. What is multithreading?
-2. What is a thread?
-3. Why is it needed in real applications?
-4. What is the difference between a process and a thread?
-5. What are the ways to create a thread in Java?
-6. Why is `Runnable` preferred over extending `Thread`?
-7. What is the difference between `start()` and `run()`?
-8. Can we call run() directly without calling start()?
-9. Can we restart a thread after it has completed?
+1.  What is multithreading?
+2.  What is a thread?
+3.  Why is it needed in real applications?
+4.  What is the difference between a process and a thread?
+5.  What are the ways to create a thread in Java?
+6.  Why is `Runnable` preferred over extending `Thread`?
+7.  What is the difference between `start()` and `run()`?
+8.  Can we call run() directly without calling start()?
+9.  Can we restart a thread after it has completed?
 10. What happens if two threads access the same shared variable at the same time?
 11. What is thread safety, and how do you achieve it?
 12. Explain the thread lifecycle and its states.
@@ -54,3 +54,8 @@
 52. What is `ThreadLocal`, and where is it used?
 53. What are virtual threads (Java 21), and how do they differ from platform threads?
 54. What is the difference between concurrency and parallelism?
+55. What is multitasking?
+56. What do you mean by a Multithreaded program?
+57. What are the advantages of multithreading?
+58. What are the ways in which a thread can enter the waiting state?
+59. What are the different types of Thread Priorities in Java? And what is the default priority of a thread assigned by JVM?

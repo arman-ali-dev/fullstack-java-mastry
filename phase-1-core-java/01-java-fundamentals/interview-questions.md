@@ -58,3 +58,17 @@
 58. What are Generics in Java, and why do we use them?
 59. How do you write a generic class or method with a bounded type parameter (`T extends Number`)?
 60. What is type erasure in Java generics?
+61. Is Java Platform Independent?
+62. What are the top Java Features?
+63. What are Memory storages available with JVM?
+64. Wat are packages and Why Packages are used?
+65. How many types of packages are there in Java?
+66. Can we declare Pointer in Java?
+67. What is the default value of float and double datatype in Java?
+68. What is a Class Variable?
+69. What is the difference between System.out, System.err, and System.in?
+70. What do you understand by an IO stream?
+71. On which memory arrays are created in Java?
+72. What are the types of an array?
+73. Why does the Java array index start with 0?
+74. Is it possible to make an array volatile?

@@ -19,3 +19,8 @@
 17. How does an exception propagate up the call stack if it is not caught?
 18. What are the common causes of `NullPointerException`, and how do you prevent it?
 19. What is InterruptedException, and how should we handle it properly?
+    How many types of exceptions can occur in a Java program?
+    What is the base class for Error and Exception?
+    What will happen if you put System.exit(0) on the try or catch block? Will finally block execute?
+    What do you understand by Object Cloning and how do you achieve it in Java?
+    How do exceptions affect the program if it doesn't handle them?

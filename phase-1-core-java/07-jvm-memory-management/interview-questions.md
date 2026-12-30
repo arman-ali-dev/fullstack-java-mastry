@@ -21,3 +21,7 @@
 21. What is Method Area?
 22. What is PC Register?
 23. What is Native Method Stack?
+24. Why Garbage Collection is necessary in Java?
+25. What is the drawback of Garbage Collection?
+26. Explain the difference between a minor, major, and full garbage collection.
+27. What is a memory leak, and how does it affect garbage collection?
