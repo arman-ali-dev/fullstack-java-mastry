@@ -321,7 +321,7 @@ This is usually the biggest gap. Companies check DSA before anything else.
 - Subqueries (scalar, row, table, correlated)
 - IN vs EXISTS
 - Views
-- CTE (WITH clause), Recursive CTE (basic idea)
+- CTE (WITH clause)
 - Window Functions (ROW_NUMBER, RANK, DENSE_RANK, LAG, LEAD)
 - PARTITION BY and Running Totals
 - Pagination Queries
@@ -329,9 +329,9 @@ This is usually the biggest gap. Companies check DSA before anything else.
 ### 6. Database Design
 
 - ER Diagram (entities, attributes, relationships)
-- Normalization (1NF, 2NF, 3NF, BCNF)
+- Normalization (1NF, 2NF, 3NF)
 - Denormalization and When to Use It
-- Designing a Real Schema (e-commerce, chat app, library)
+- Designing a Real Schema (e-commerce, chat app)
 - Naming Conventions and Best Practices
 - Soft Delete vs Hard Delete
 - Auditing Columns (created_at, updated_at)
@@ -364,7 +364,6 @@ This is usually the biggest gap. Companies check DSA before anything else.
 - Stored Procedures
 - Functions
 - Triggers
-- Views vs Materialized Views (idea)
 - Sequences and Auto-increment Strategies
 
 ### 10. MySQL Internals (Essentials)
