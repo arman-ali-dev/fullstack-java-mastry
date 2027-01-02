@@ -46,19 +46,18 @@
 46. What are types of inheritance?
 47. Why interface allowed for multiple inheritance?
 48. What is an object-oriented paradigm?
-49. What is the difference between an object-oriented programming language and an object-based programming language?
-50. What is Class in Java?
+49. What is Class in Java?
+50. What is an Object?
 51. What is the difference between Procedural Programming and OOP?
-52. What is an Object?
-53. What is an interface?
-54. How much memory does a class occupy?
-55. Is it always necessary to create objects from class?
-56. What is the difference between shallow copy and deep copy?
-57. What is the purpose of a default constructor?
-58. What do you understand by copy constructor in Java?
-59. Where and how can you use a private constructor?
-60. Give some features of the Interface.
-61. What is a marker interface?
-62. What is the ‘IS-A ‘ relationship in OOPs Java?
-63. Can the constructor be inherited?
-64. Can we change the scope of the overridden method in the subclass?
+52. What is an interface?
+53. How much memory does a class occupy?
+54. Is it always necessary to create objects from class?
+55. What is the difference between shallow copy and deep copy?
+56. What is the purpose of a default constructor?
+57. What do you understand by copy constructor in Java?
+58. Where and how can you use a private constructor?
+59. Give some features of the Interface.
+60. What is a marker interface?
+61. What is the ‘IS-A‘ relationship in OOPs Java?
+62. Can the constructor be inherited?
+63. Can we change the scope of the overridden method in the subclass?

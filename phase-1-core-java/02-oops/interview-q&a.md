@@ -311,3 +311,125 @@ Java supports single, multilevel, and hierarchical inheritance through classes. 
 #### 47. Why interface allowed for multiple inheritance?
 
 Java allows multiple inheritance through interfaces because interfaces mainly define contracts rather than storing object data.
+
+---
+
+#### 48. What is an object-oriented paradigm?
+
+Object-oriented paradigm is a programming approach in which we design applications using classes and objects.
+
+---
+
+#### 49. What is Class in Java?
+
+A class in Java is a blueprint or template used to create objects. It defines the properties and behaviours of objects using variables and methods.
+
+---
+
+#### 50. What is an Object?
+
+An object in Java is an instance of a class.
+
+---
+
+#### 51. What is the difference between Procedural Programming and OOP?
+
+Procedural programming is a programming approach that focuses on functions and step-by-step instructions to perform tasks.
+<br>
+Object-oriented programming focuses on classes and objects, where data and methods are combined together.
+
+---
+
+#### 52. What is an interface?
+
+An interface in Java is a contract. It specifies what methods a class should provide.
+<br>
+We use the interface keyword to declare an interface and the implements keyword to implement it.
+
+---
+
+#### 53. How much memory does a class occupy?
+
+There is no fixed memory size for a class in Java. It depends on the class definition and its metadata.
+
+---
+
+#### 54. Is it always necessary to create objects from class?
+
+No, it is not always necessary to create an object from a class in Java. We can access static variables and static methods directly using the class name without creating an object.
+
+---
+
+#### 55. What is the difference between shallow copy and deep copy?
+
+Shallow copy creates a new object, but the nested objects are shared between the original object and the new object.
+<br>
+Deep copy creates a new object along with separate copies of its nested objects.
+
+---
+
+#### 56. What is the purpose of a default constructor?
+
+The purpose of a default constructor is to initialize an object when it is created without passing any arguments.
+<br>
+If we don't define any constructor in a class, the Java compiler automatically provides a default constructor.
+<br>
+It initializes instance variables with their default values.
+
+---
+
+#### 57. What do you understand by copy constructor in Java?
+
+A copy constructor is a constructor that accepts an object of the same class as an argument and creates a new object by copying its data.
+<br>
+Java does not provide a built-in copy constructor. We have to define it manually.
+
+---
+
+#### 58. Where and how can you use a private constructor?
+
+A private constructor is used to restrict object creation from outside the class.
+<br>
+It is commonly used in the Singleton Design Pattern to ensure that only one object is created.
+<br>
+It is also used in utility classes where we only need static methods and don't want anyone to create objects of that class.
+
+---
+
+#### 59. Give some features of the Interface.
+
+Some important features of an interface in Java are:
+
+1. It provides abstraction.
+2. A class can implement multiple interfaces.
+3. It can contain abstract, default, static, and private methods.
+4. Variables in an interface are public, static, and final by default.
+5. We cannot create objects of an interface directly.
+
+---
+
+#### 60. What is a marker interface?
+
+A marker interface is an interface that does not contain any methods or fields. It is used to provide special information about a class to the JVM. For example Serializable and Cloneable are marker interfaces.
+
+---
+
+#### 61. What is the ‘IS-A‘ relationship in OOPs Java?
+
+IS-A relationship represents inheritance in Java. It means one class is a type of another class. For example, Dog IS-A Animal. We achieve this relationship using the extends keyword.
+
+---
+
+#### 62. Can the constructor be inherited?
+
+No, constructors cannot be inherited in Java.
+<br>
+However, a child class constructor can call the parent class constructor using the super() keyword.
+
+---
+
+#### 63. Can we change the scope of the overridden method in the subclass?
+
+Yes, we can change the access level of an overridden method in a subclass, but we cannot reduce its visibility.
+<br>
+We can keep the same access level or increase its visibility.
