@@ -67,8 +67,8 @@
 67. What is the default value of float and double datatype in Java?
 68. What is a Class Variable?
 69. What is the difference between System.out, System.err, and System.in?
-70. What do you understand by an IO stream?
-71. On which memory arrays are created in Java?
-72. What are the types of an array?
-73. Why does the Java array index start with 0?
+70. What is PrintStream and InputStream?
+71. What do you understand by an IO stream?
+72. On which memory arrays are created in Java?
+73. What are the types of an array?
 74. Is it possible to make an array volatile?
